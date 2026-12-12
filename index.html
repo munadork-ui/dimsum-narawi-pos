@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DIMSUM NARAWI — Sistem Stok & Kasir</title>
+    <title>NARAWI REMBANG — Dimsung Narawi Rembang & Lasem</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts: Inter -->
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <script>
@@ -18,29 +18,126 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
                     },
                     colors: {
                         maroon: {
-                            50: '#fdf2f2',
-                            100: '#fde8e8',
-                            600: '#9b1c1c',
-                            700: '#7f1d1d',
-                            800: '#651616',
-                            900: '#4c0f0f',
+                            50: '#fef2f2',
+                            100: '#fee2e2',
+                            200: '#fecaca',
+                            500: '#ef4444',
+                            600: '#b91c1c',
+                            700: '#991b1b',
+                            800: '#7f1d1d',
+                            900: '#5c1111',
+                            950: '#3f0a0a',
                         },
                         gold: {
                             50: '#fffbeb',
                             100: '#fef3c7',
+                            300: '#fcd34d',
                             400: '#fbbf24',
                             500: '#f59e0b',
                             600: '#d97706',
                         }
+                    },
+                    boxShadow: {
+                        'soft': '0 4px 20px -2px rgba(127, 29, 29, 0.06), 0 2px 8px -2px rgba(28, 25, 23, 0.04)',
+                        'soft-lg': '0 12px 32px -4px rgba(127, 29, 29, 0.12), 0 4px 12px -2px rgba(28, 25, 23, 0.05)',
+                        'maroon-glow': '0 8px 24px -4px rgba(153, 27, 27, 0.35)',
                     }
                 }
             }
         }
     </script>
     <style>
+        /* Smooth Scrollbar & Base Transitions */
+        html {
+            scroll-behavior: smooth;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Custom Animations untuk Website Terlihat Hidup & Lembut */
+        @keyframes steamRise {
+            0% {
+                transform: translateY(2px) scaleY(0.95);
+                opacity: 0.35;
+            }
+            50% {
+                transform: translateY(-2.5px) scaleY(1.08);
+                opacity: 0.95;
+            }
+            100% {
+                transform: translateY(2px) scaleY(0.95);
+                opacity: 0.35;
+            }
+        }
+        .animate-steam-1 { animation: steamRise 2.6s ease-in-out infinite; }
+        .animate-steam-2 { animation: steamRise 2.6s ease-in-out 0.6s infinite; }
+        .animate-steam-3 { animation: steamRise 2.6s ease-in-out 1.2s infinite; }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .animate-fade-up {
+            animation: fadeSlideUp 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes popBadge {
+            0% { transform: scale(0.82); }
+            60% { transform: scale(1.08); }
+            100% { transform: scale(1); }
+        }
+        .animate-pop {
+            animation: popBadge 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes softShimmer {
+            0% { background-position: -200% center; }
+            100% { background-position: 200% center; }
+        }
+        .header-shimmer {
+            background-size: 200% auto;
+            animation: softShimmer 14s linear infinite;
+        }
+
+        .card-interactive {
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.22s ease,
+                        background-color 0.22s ease;
+        }
+        .card-interactive:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+        .card-interactive:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .animate-steam-1, .animate-steam-2, .animate-steam-3,
+            .animate-fade-up, .animate-pop, .header-shimmer {
+                animation: none !important;
+            }
+            .card-interactive {
+                transition: none !important;
+            }
+        }
+
+        /* Print Media Khusus Kertas Termal 58mm */
         @media print {
             html, body {
                 width: 58mm !important;
@@ -70,55 +167,56 @@
         }
     </style>
 </head>
-<body class="bg-stone-50 text-stone-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-gradient-to-b from-red-50/40 via-stone-50 to-stone-100/70 text-stone-800 font-sans antialiased min-h-screen flex flex-col selection:bg-maroon-700 selection:text-white">
 
-    <!-- Area Tersembunyi Khusus Output Printer Termal -->
+    <!-- Area Tersembunyi & Iframe Khusus Output Printer Termal (Bebas Pop-up Blocker) -->
     <div id="thermal-print-area" class="hidden print:block"></div>
+    <iframe id="thermal-print-iframe" title="Thermal Print Frame" class="fixed w-0 h-0 border-0 opacity-0 pointer-events-none"></iframe>
 
     <!-- Modal Pratinjau & Cetak Struk Termal (Kassen BTP299 58mm ESC/POS) -->
-    <div id="receipt-modal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-5 shadow-2xl border border-stone-200 flex flex-col max-h-[92vh]">
-            <div class="flex items-center justify-between pb-3 border-b border-stone-100">
-                <div class="flex items-center gap-2">
-                    <div class="bg-maroon-100 text-maroon-700 p-2 rounded-xl">
+    <div id="receipt-modal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4 transition-opacity">
+        <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-soft-lg border border-red-100 flex flex-col max-h-[92vh] animate-fade-up">
+            <div class="flex items-center justify-between pb-3.5 border-b border-stone-100">
+                <div class="flex items-center gap-3">
+                    <div class="bg-gradient-to-br from-maroon-700 to-maroon-900 text-white p-2.5 rounded-2xl shadow-sm">
                         <i data-lucide="printer" class="w-4 h-4"></i>
                     </div>
                     <div>
-                        <h3 class="text-sm font-extrabold text-stone-900">Struk Termal 58mm (ESC/POS)</h3>
-                        <p id="receipt-printer-subtitle" class="text-[11px] text-stone-500">Kassen BTP299 • Bluetooth & USB</p>
+                        <h3 class="text-sm font-display font-extrabold text-stone-900">Struk Termal 58mm (ESC/POS)</h3>
+                        <p id="receipt-printer-subtitle" class="text-[11px] text-stone-500">Kassen BTP299 • Bluetooth, RawBT & USB</p>
                     </div>
                 </div>
-                <button type="button" onclick="closeReceiptModal()" class="text-stone-400 hover:text-stone-600 p-1 rounded-lg">
+                <button type="button" onclick="closeReceiptModal()" class="text-stone-400 hover:text-maroon-700 hover:bg-maroon-50 p-1.5 rounded-xl transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
 
             <!-- Pratinjau Struk Kertas Termal 58mm -->
-            <div class="my-3 overflow-y-auto bg-stone-100 p-3 rounded-xl border border-stone-200 flex justify-center">
-                <div id="receipt-preview-paper" class="bg-white text-stone-900 font-mono text-[11px] leading-snug p-3.5 shadow-xs border border-stone-200 w-[235px]">
+            <div class="my-3.5 overflow-y-auto bg-gradient-to-b from-stone-100 to-stone-200/70 p-4 rounded-2xl border border-stone-200/80 flex justify-center">
+                <div id="receipt-preview-paper" class="bg-white text-stone-900 font-mono text-[11px] leading-snug p-4 shadow-md border border-stone-200 w-[240px] rounded-sm relative">
                 </div>
             </div>
 
-            <!-- Tombol Cetak Utama (Langsung ke Bluetooth/USB Terhubung atau RawBT/Driver) -->
-            <div class="space-y-2 pt-1">
-                <button type="button" onclick="printReceiptSmart()" class="w-full py-3 px-4 rounded-xl text-xs sm:text-sm font-extrabold text-white bg-maroon-700 hover:bg-maroon-800 shadow-md flex items-center justify-center gap-2 transition">
+            <!-- Tombol Cetak Utama (Multi-Jalur: BLE/USB -> RawBT WebSocket/Intent -> Print Iframe) -->
+            <div class="space-y-2.5 pt-1">
+                <button type="button" onclick="printReceiptSmart()" class="w-full py-3.5 px-4 rounded-2xl text-xs sm:text-sm font-display font-extrabold text-white bg-gradient-to-r from-maroon-800 via-maroon-700 to-maroon-600 hover:from-maroon-900 hover:to-maroon-700 shadow-maroon-glow flex items-center justify-center gap-2 transition active:scale-[0.99]">
                     <i data-lucide="printer" class="w-4 h-4"></i>
-                    <span>Cetak Struk Sekarang (Kassen BTP299)</span>
+                    <span>Cetak Struk Sekarang (Otomatis)</span>
                 </button>
 
                 <div class="grid grid-cols-2 gap-2">
-                    <button type="button" onclick="printViaRawBT()" class="py-2 px-3 rounded-xl text-xs font-bold text-stone-800 bg-stone-100 hover:bg-stone-200 border border-stone-300 flex items-center justify-center gap-1.5 transition">
-                        <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
-                        <span>App RawBT</span>
+                    <button type="button" onclick="printViaRawBT()" class="py-2.5 px-3 rounded-xl text-xs font-bold text-maroon-900 bg-maroon-50 hover:bg-maroon-100 border border-maroon-200 flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="smartphone" class="w-3.5 h-3.5 text-maroon-700"></i>
+                        <span>Via App RawBT</span>
                     </button>
-                    <button type="button" onclick="triggerThermalPrint()" class="py-2 px-3 rounded-xl text-xs font-bold text-blue-900 bg-blue-50 hover:bg-blue-100 border border-blue-200 flex items-center justify-center gap-1.5 transition">
-                        <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+                    <button type="button" onclick="triggerThermalPrint()" class="py-2.5 px-3 rounded-xl text-xs font-bold text-stone-800 bg-stone-100 hover:bg-stone-200 border border-stone-300 flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="monitor" class="w-3.5 h-3.5 text-stone-600"></i>
                         <span>Driver USB / PC</span>
                     </button>
                 </div>
 
-                <div class="grid grid-cols-2 gap-2 pt-1 border-t border-stone-100">
-                    <button type="button" onclick="copyEscPosTextForApp()" class="py-2 px-3 rounded-xl text-xs font-bold text-amber-950 bg-amber-100 hover:bg-amber-200 border border-amber-300 flex items-center justify-center gap-1.5 transition">
+                <div class="grid grid-cols-2 gap-2 pt-1.5 border-t border-stone-100">
+                    <button type="button" onclick="copyEscPosTextForApp()" class="py-2 px-3 rounded-xl text-xs font-bold text-amber-950 bg-amber-100/80 hover:bg-amber-200 border border-amber-300 flex items-center justify-center gap-1.5 transition">
                         <i data-lucide="copy" class="w-3.5 h-3.5"></i>
                         <span>Salin Teks 58mm</span>
                     </button>
@@ -131,34 +229,34 @@
     </div>
 
     <!-- Global Loading Overlay -->
-    <div id="sync-overlay" class="fixed inset-0 bg-stone-900/50 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl px-6 py-5 shadow-2xl border border-stone-200 flex items-center gap-4 max-w-xs w-full">
-            <div class="w-8 h-8 border-4 border-maroon-200 border-t-maroon-700 rounded-full animate-spin shrink-0"></div>
+    <div id="sync-overlay" class="fixed inset-0 bg-stone-950/50 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl px-6 py-5 shadow-soft-lg border border-red-100 flex items-center gap-4 max-w-xs w-full animate-fade-up">
+            <div class="w-9 h-9 border-4 border-maroon-100 border-t-maroon-700 rounded-full animate-spin shrink-0"></div>
             <div>
-                <p class="text-sm font-extrabold text-stone-900">Menyinkronkan Data</p>
+                <p class="text-sm font-display font-extrabold text-stone-900">Menyinkronkan Data</p>
                 <p id="sync-overlay-text" class="text-xs text-stone-500 mt-0.5">Menghubungkan ke Google Sheets...</p>
             </div>
         </div>
     </div>
 
     <!-- Toast Notification Container -->
-    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+    <div id="toast-container" class="fixed top-4 right-4 z-50 flex flex-col gap-2.5 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
     <!-- Custom Confirmation Modal -->
-    <div id="confirm-modal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200 transform transition-all">
-            <div class="flex items-center gap-3 text-maroon-700 mb-3">
-                <div class="bg-maroon-100 p-2.5 rounded-xl">
+    <div id="confirm-modal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-soft-lg border border-red-100 animate-fade-up">
+            <div class="flex items-center gap-3.5 text-maroon-700 mb-3">
+                <div class="bg-maroon-100 p-3 rounded-2xl">
                     <i data-lucide="alert-triangle" class="w-6 h-6 text-maroon-700"></i>
                 </div>
-                <h3 id="confirm-title" class="text-lg font-bold text-stone-900">Konfirmasi Tindakan</h3>
+                <h3 id="confirm-title" class="text-lg font-display font-extrabold text-stone-900">Konfirmasi Tindakan</h3>
             </div>
             <p id="confirm-message" class="text-sm text-stone-600 mb-6 leading-relaxed">Apakah Anda yakin ingin melanjutkan?</p>
-            <div class="flex justify-end gap-3">
+            <div class="flex justify-end gap-2.5">
                 <button id="confirm-cancel-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-600 bg-stone-100 hover:bg-stone-200 transition">
                     Batal
                 </button>
-                <button id="confirm-ok-btn" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-maroon-700 hover:bg-maroon-800 shadow-sm transition">
+                <button id="confirm-ok-btn" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-maroon-700 hover:bg-maroon-800 shadow-sm transition">
                     Ya, Lanjutkan
                 </button>
             </div>
@@ -166,132 +264,135 @@
     </div>
 
     <!-- Modal Edit Jenis Produk -->
-    <div id="edit-category-modal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-bold text-stone-900 flex items-center gap-2">
-                    <i data-lucide="layers" class="w-5 h-5 text-maroon-700"></i>
+    <div id="edit-category-modal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-soft-lg border border-red-100 animate-fade-up">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b border-stone-100">
+                <h3 class="text-lg font-display font-extrabold text-stone-900 flex items-center gap-2.5">
+                    <span class="bg-maroon-100 text-maroon-700 p-2 rounded-xl"><i data-lucide="layers" class="w-4 h-4"></i></span>
                     Edit Jenis Produk & Stok
                 </h3>
-                <button onclick="closeEditCategoryModal()" class="text-stone-400 hover:text-stone-600 p-1 rounded-lg">
+                <button onclick="closeEditCategoryModal()" class="text-stone-400 hover:text-maroon-700 hover:bg-maroon-50 p-1.5 rounded-xl transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <form id="edit-category-form" class="space-y-4">
                 <input type="hidden" id="edit-category-id">
                 <div>
-                    <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Nama Jenis Produk</label>
-                    <input type="text" id="edit-category-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-medium">
+                    <label class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1.5">Nama Jenis Produk</label>
+                    <input type="text" id="edit-category-name" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 focus:border-maroon-600 outline-none text-sm font-medium transition">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Sisa Stok Jenis Ini</label>
-                    <input type="number" id="edit-category-stock" min="0" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-bold">
+                    <label class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1.5">Sisa Stok Jenis Ini</label>
+                    <input type="number" id="edit-category-stock" min="0" required class="w-full px-4 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 focus:border-maroon-600 outline-none text-sm font-bold transition">
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeEditCategoryModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-600 bg-stone-100 hover:bg-stone-200 transition">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-maroon-700 hover:bg-maroon-800 shadow-sm transition">Simpan ke Sheets</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-maroon-700 hover:bg-maroon-800 shadow-sm transition">Simpan ke Sheets</button>
                 </div>
             </form>
         </div>
     </div>
 
     <!-- Modal Edit Varian -->
-    <div id="edit-variant-modal" class="fixed inset-0 bg-stone-900/60 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
-        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-stone-200 max-h-[90vh] overflow-y-auto">
-            <div class="flex justify-between items-center mb-4">
-                <h3 class="text-lg font-bold text-stone-900 flex items-center gap-2">
-                    <i data-lucide="edit-3" class="w-5 h-5 text-maroon-700"></i>
+    <div id="edit-variant-modal" class="fixed inset-0 bg-stone-950/60 backdrop-blur-sm z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-soft-lg border border-red-100 max-h-[90vh] overflow-y-auto animate-fade-up">
+            <div class="flex justify-between items-center mb-4 pb-3 border-b border-stone-100">
+                <h3 class="text-lg font-display font-extrabold text-stone-900 flex items-center gap-2.5">
+                    <span class="bg-maroon-100 text-maroon-700 p-2 rounded-xl"><i data-lucide="edit-3" class="w-4 h-4"></i></span>
                     Edit Varian Dimsum
                 </h3>
-                <button onclick="closeEditModal()" class="text-stone-400 hover:text-stone-600 p-1 rounded-lg">
+                <button onclick="closeEditModal()" class="text-stone-400 hover:text-maroon-700 hover:bg-maroon-50 p-1.5 rounded-xl transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
             <form id="edit-variant-form" class="space-y-3.5">
                 <input type="hidden" id="edit-variant-id">
                 <div>
-                    <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Jenis Produk</label>
-                    <select id="edit-variant-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-medium"></select>
+                    <label class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">Jenis Produk</label>
+                    <select id="edit-variant-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-medium transition"></select>
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Kelompok Rasa / Sub-Varian</label>
-                    <input type="text" id="edit-variant-subgroup" placeholder="Misal: Spicy Mayo / Mayo Jepang / Ori" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-medium">
+                    <label class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">Kelompok Rasa / Sub-Varian</label>
+                    <input type="text" id="edit-variant-subgroup" placeholder="Misal: Spicy Mayo / Mayo Jepang / Ori" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-medium transition">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Nama Varian Lengkap</label>
-                    <input type="text" id="edit-variant-name" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-medium">
+                    <label class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">Nama Varian Lengkap</label>
+                    <input type="text" id="edit-variant-name" required class="w-full px-3.5 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-medium transition">
                 </div>
                 <div class="grid grid-cols-2 gap-2.5">
                     <div>
-                        <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Harga Normal (Rp)</label>
-                        <input type="number" id="edit-variant-price" min="0" required class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-bold">
+                        <label class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">Harga Normal (Rp)</label>
+                        <input type="number" id="edit-variant-price" min="0" required class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-bold transition">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Harga Promo (Rp)</label>
-                        <input type="number" id="edit-variant-promo-price" min="0" placeholder="Opsional" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50/40 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-bold">
+                        <label class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">Harga Promo (Rp)</label>
+                        <input type="number" id="edit-variant-promo-price" min="0" placeholder="Opsional" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50/40 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-bold transition">
                     </div>
                 </div>
-                <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
                     <p class="text-[11px] font-bold text-stone-700 uppercase tracking-wider">Potongan Stok (Pcs) Per 1 Porsi Terjual</p>
                     <div id="edit-variant-deductions-inputs" class="grid grid-cols-3 gap-2"></div>
                 </div>
                 <div class="flex justify-end gap-2 pt-2">
                     <button type="button" onclick="closeEditModal()" class="px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-600 bg-stone-100 hover:bg-stone-200 transition">Batal</button>
-                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-maroon-700 hover:bg-maroon-800 shadow-sm transition">Simpan ke Sheets</button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-bold text-white bg-maroon-700 hover:bg-maroon-800 shadow-sm transition">Simpan ke Sheets</button>
                 </div>
             </form>
         </div>
     </div>
 
-    <!-- Header Branding -->
-    <header class="bg-gradient-to-r from-maroon-900 via-maroon-800 to-maroon-700 text-white shadow-lg sticky top-0 z-30">
+    <!-- Header Branding dengan Identitas Merah Marun & Animasi Uap Dimsum -->
+    <header class="bg-gradient-to-r from-maroon-950 via-maroon-800 to-maroon-700 header-shimmer text-white shadow-soft-lg sticky top-0 z-30 border-b border-maroon-600/40">
         <div class="max-w-6xl mx-auto px-4 py-3.5 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div class="flex items-center gap-3">
-                <img src="logo.png" alt="Logo DIMSUM NARAWI" class="w-12 h-12 rounded-2xl object-cover shadow-md shrink-0 bg-white">
+            <div class="flex items-center gap-3.5">
+                <!-- Logo Kustom Kukusan Dimsum dengan Animasi Uap -->
+                <div class="bg-gradient-to-br from-gold-400 to-gold-500 text-maroon-950 p-2.5 rounded-2xl shadow-md shrink-0 relative group">
+                    <img src="logo.png" alt="Logo DIMSUM NARAWI" class="w-12 h-12 rounded-2xl object-cover shadow-md shrink-0 bg-white">
+                </div>
                 <div>
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white">DIMSUM NARAWI REMBANG</h1>
-                        <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1">
-                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                            Google Sheets
+                    <div class="flex items-center gap-2.5">
+                        <h1 class="text-lg sm:text-xl font-display font-extrabold tracking-tight text-white">NARAWI REMBANG</h1>
+                        <span class="bg-emerald-500/20 text-emerald-200 border border-emerald-400/30 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1.5 backdrop-blur-xs">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                            Online
                         </span>
                     </div>
-                    <p class="text-xs text-maroon-100/90 font-medium">Mitra Rembang Kota & Cabang Lasem</p>
+                    <p class="text-xs text-maroon-100/90 font-medium mt-0.5">Dimsung Narawi Rembang &amp; Lasem</p>
                 </div>
             </div>
 
             <div class="flex items-center justify-between sm:justify-end gap-2.5 text-xs">
-                <button type="button" onclick="syncFromGoogleSheets(true)" title="Muat ulang data terbaru dari Google Sheets" class="bg-maroon-950/60 hover:bg-maroon-950 border border-maroon-500/40 px-3 py-1.5 rounded-xl flex items-center gap-1.5 font-semibold text-gold-400 transition">
-                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+                <button type="button" onclick="syncFromGoogleSheets(true)" title="Muat ulang data terbaru dari Google Sheets" class="group bg-white/10 hover:bg-white/20 border border-white/15 px-3.5 py-2 rounded-xl flex items-center gap-1.5 font-semibold text-gold-300 backdrop-blur-xs transition active:scale-95">
+                    <i data-lucide="refresh-cw" class="w-3.5 h-3.5 transition-transform duration-500 group-hover:rotate-180"></i>
                     <span>Sinkronkan</span>
                 </button>
-                <div class="bg-maroon-950/50 border border-maroon-600/40 px-3 py-1.5 rounded-xl flex items-center gap-2">
-                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-gold-400"></i>
+                <div class="bg-maroon-950/60 border border-maroon-600/40 px-3.5 py-2 rounded-xl flex items-center gap-2">
+                    <i data-lucide="calendar-days" class="w-3.5 h-3.5 text-gold-400"></i>
                     <span id="header-date" class="font-medium text-maroon-50">Memuat tanggal...</span>
                 </div>
             </div>
         </div>
 
         <!-- Navigation Tabs -->
-        <nav class="bg-maroon-950/40 border-t border-maroon-600/30">
-            <div class="max-w-6xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar">
-                <button onclick="switchTab('kasir')" id="tab-btn-kasir" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-gold-400 text-gold-400 whitespace-nowrap transition">
+        <nav class="bg-maroon-950/50 border-t border-white/10 backdrop-blur-xs">
+            <div class="max-w-6xl mx-auto px-2 sm:px-4 flex overflow-x-auto no-scrollbar gap-1">
+                <button onclick="switchTab('kasir')" id="tab-btn-kasir" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-bold border-b-2 border-gold-400 text-gold-400 whitespace-nowrap transition-all">
                     <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                     <span>Kasir & Penjualan</span>
                 </button>
-                <button onclick="switchTab('kulakan')" id="tab-btn-kulakan" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-maroon-100 hover:text-white whitespace-nowrap transition">
+                <button onclick="switchTab('kulakan')" id="tab-btn-kulakan" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-maroon-100/80 hover:text-white hover:bg-white/5 whitespace-nowrap transition-all">
                     <i data-lucide="package-plus" class="w-4 h-4"></i>
                     <span>Kulakan Per Jenis</span>
                 </button>
-                <button onclick="switchTab('laporan')" id="tab-btn-laporan" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-maroon-100 hover:text-white whitespace-nowrap transition">
+                <button onclick="switchTab('laporan')" id="tab-btn-laporan" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-maroon-100/80 hover:text-white hover:bg-white/5 whitespace-nowrap transition-all">
                     <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
                     <span>Laporan & Pendapatan</span>
                 </button>
-                <button onclick="switchTab('varian')" id="tab-btn-varian" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-maroon-100 hover:text-white whitespace-nowrap transition">
+                <button onclick="switchTab('varian')" id="tab-btn-varian" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-maroon-100/80 hover:text-white hover:bg-white/5 whitespace-nowrap transition-all">
                     <i data-lucide="layers" class="w-4 h-4"></i>
                     <span>Kelola Jenis & Varian</span>
                 </button>
-                <button onclick="switchTab('pengaturan')" id="tab-btn-pengaturan" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-maroon-100 hover:text-white whitespace-nowrap transition">
+                <button onclick="switchTab('pengaturan')" id="tab-btn-pengaturan" class="tab-btn flex items-center gap-2 px-4 py-3 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-maroon-100/80 hover:text-white hover:bg-white/5 whitespace-nowrap transition-all">
                     <i data-lucide="settings" class="w-4 h-4"></i>
                     <span>Pengaturan</span>
                 </button>
@@ -302,45 +403,50 @@
     <!-- Main Container -->
     <main class="max-w-6xl w-full mx-auto px-4 py-6 flex-1 space-y-6">
 
-        <!-- Dashboard Cards -->
-        <section aria-label="Ringkasan Stok Global & Jenis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-4">
-            <div class="bg-gradient-to-br from-maroon-800 to-maroon-900 text-white p-4 rounded-2xl shadow-sm flex items-start justify-between">
-                <div>
+        <!-- Dashboard Summary Cards -->
+        <section aria-label="Ringkasan Stok Global & Jenis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 animate-fade-up">
+            <!-- Card 1: Stok Global (Identitas Merah Marun) -->
+            <div class="bg-gradient-to-br from-maroon-800 via-maroon-900 to-maroon-950 text-white p-5 rounded-3xl shadow-soft-lg relative overflow-hidden flex items-start justify-between">
+                <div class="absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-gold-400/10 blur-xl pointer-events-none"></div>
+                <div class="relative z-10">
                     <p class="text-[11px] font-bold text-gold-400 uppercase tracking-wider">Stok Produk Global</p>
-                    <h2 id="dash-global-stock" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0 pcs</h2>
-                    <p id="dash-category-count" class="text-xs text-maroon-200 mt-1">Akumulasi 3 Jenis Produk</p>
+                    <h2 id="dash-global-stock" class="text-2xl sm:text-3xl font-display font-extrabold text-white mt-1.5">0 pcs</h2>
+                    <p id="dash-category-count" class="text-xs text-maroon-200 mt-1.5">Akumulasi 3 Jenis Produk</p>
                 </div>
-                <div class="bg-gold-500/20 text-gold-400 p-2.5 rounded-xl border border-gold-400/30">
+                <div class="bg-gold-400/15 text-gold-300 p-3 rounded-2xl border border-gold-400/25 relative z-10">
                     <i data-lucide="boxes" class="w-5 h-5"></i>
                 </div>
             </div>
 
-            <div class="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-xs flex flex-col justify-between">
-                <div class="flex items-center justify-between mb-1.5">
+            <!-- Card 2: Sisa Stok Per Jenis -->
+            <div class="bg-white p-5 rounded-3xl border border-stone-200/80 shadow-soft flex flex-col justify-between">
+                <div class="flex items-center justify-between mb-2">
                     <p class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Sisa Stok Per Jenis</p>
-                    <i data-lucide="layers" class="w-4 h-4 text-amber-600"></i>
+                    <span class="bg-amber-50 text-amber-600 p-1.5 rounded-xl"><i data-lucide="layers" class="w-4 h-4"></i></span>
                 </div>
-                <div id="dash-category-breakdown" class="space-y-1 text-xs"></div>
+                <div id="dash-category-breakdown" class="space-y-1.5 text-xs"></div>
             </div>
 
-            <div class="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-xs flex items-start justify-between">
+            <!-- Card 3: Terjual Hari Ini -->
+            <div class="bg-white p-5 rounded-3xl border border-stone-200/80 shadow-soft flex items-start justify-between">
                 <div>
-                    <p class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Terjual Hari Ini</p>
-                    <h2 id="dash-sold-today" class="text-2xl font-extrabold text-maroon-700 mt-1">0 pcs</h2>
-                    <p id="dash-tx-today" class="text-xs text-stone-400 mt-1">0 transaksi tercatat</p>
+                    <p class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Terjual Hari Ini</p>
+                    <h2 id="dash-sold-today" class="text-2xl sm:text-3xl font-display font-extrabold text-maroon-700 mt-1.5">0 pcs</h2>
+                    <p id="dash-tx-today" class="text-xs text-stone-400 mt-1.5">0 transaksi tercatat</p>
                 </div>
-                <div class="bg-maroon-100 text-maroon-700 p-2.5 rounded-xl">
-                    <i data-lucide="trending-up" class="w-5 h-5"></i>
+                <div class="bg-maroon-50 text-maroon-700 p-3 rounded-2xl border border-maroon-100">
+                    <i data-lucide="flame" class="w-5 h-5"></i>
                 </div>
             </div>
 
-            <div class="bg-white p-4 rounded-2xl border border-stone-200/80 shadow-xs flex items-start justify-between">
+            <!-- Card 4: Pendapatan Hari Ini -->
+            <div class="bg-white p-5 rounded-3xl border border-stone-200/80 shadow-soft flex items-start justify-between">
                 <div>
-                    <p class="text-xs font-semibold text-stone-500 uppercase tracking-wider">Pendapatan Hari Ini</p>
-                    <h2 id="dash-revenue-today" class="text-2xl font-extrabold text-emerald-700 mt-1">Rp 0</h2>
-                    <p class="text-xs text-stone-400 mt-1">Omzet kotor harian</p>
+                    <p class="text-[11px] font-bold text-stone-500 uppercase tracking-wider">Pendapatan Hari Ini</p>
+                    <h2 id="dash-revenue-today" class="text-2xl sm:text-3xl font-display font-extrabold text-emerald-700 mt-1.5">Rp 0</h2>
+                    <p class="text-xs text-stone-400 mt-1.5">Omzet kotor harian</p>
                 </div>
-                <div class="bg-emerald-100 text-emerald-700 p-2.5 rounded-xl">
+                <div class="bg-emerald-50 text-emerald-700 p-3 rounded-2xl border border-emerald-100">
                     <i data-lucide="wallet" class="w-5 h-5"></i>
                 </div>
             </div>
@@ -349,49 +455,55 @@
         <!-- =================================================================== -->
         <!-- TAB 1: KASIR MULTI-VARIAN & TAB ANTREAN PEMBELI                     -->
         <!-- =================================================================== -->
-        <section id="tab-kasir" class="tab-content space-y-5">
-            <div class="bg-white rounded-2xl border border-stone-200 shadow-xs p-2.5 sm:p-3 flex items-center justify-between gap-2 overflow-x-auto">
+        <section id="tab-kasir" class="tab-content space-y-5 animate-fade-up">
+            <!-- Bar Antrean Pembeli -->
+            <div class="bg-white rounded-2xl border border-stone-200/80 shadow-soft p-2.5 sm:p-3 flex items-center justify-between gap-2 overflow-x-auto">
                 <div id="customer-tabs-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
-                <button type="button" onclick="addCustomerTab()" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-maroon-50 text-maroon-800 hover:bg-maroon-100 border border-maroon-200 transition">
-                    <i data-lucide="user-plus" class="w-4 h-4"></i>
+                <button type="button" onclick="addCustomerTab()" class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-maroon-50 text-maroon-800 hover:bg-maroon-100 border border-maroon-200 transition active:scale-95">
+                    <i data-lucide="user-plus" class="w-4 h-4 text-maroon-700"></i>
                     <span>+ Pembeli Baru</span>
                 </button>
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Kiri: Katalog Menu & Riwayat Hari Ini -->
                 <div class="lg:col-span-7 space-y-5">
-                    <div class="bg-white rounded-2xl border border-stone-200 shadow-xs p-4 sm:p-5">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3 pb-3 border-b border-stone-100">
+                    <div class="bg-white rounded-3xl border border-stone-200/80 shadow-soft p-4 sm:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3.5 border-b border-stone-100">
                             <div>
-                                <h2 class="text-base font-bold text-stone-900 flex items-center gap-2">
-                                    <i data-lucide="grid" class="w-4 h-4 text-maroon-700"></i>
-                                    Pilih Varian Dimsum (Tap Kartu)
+                                <h2 class="text-base font-display font-extrabold text-stone-900 flex items-center gap-2">
+                                    <span class="bg-maroon-50 text-maroon-700 p-1.5 rounded-xl"><i data-lucide="utensils" class="w-4 h-4"></i></span>
+                                    Pilih Menu Dimsum
                                 </h2>
-                                <p class="text-xs text-stone-500">Pembelian varian otomatis memotong stok <strong>Jenis Produk</strong> induknya.</p>
+                                <p class="text-xs text-stone-500 mt-0.5">Tap kartu menu untuk memasukkan ke keranjang pembeli aktif.</p>
                             </div>
-                            <span id="active-customer-indicator" class="text-xs font-bold bg-gold-100 text-maroon-900 px-3 py-1 rounded-full self-start sm:self-auto">
+                            <span id="active-customer-indicator" class="text-xs font-bold bg-gold-100 text-maroon-900 border border-gold-300/60 px-3 py-1.5 rounded-full self-start sm:self-auto">
                                 Melayani: Pembeli 1
                             </span>
                         </div>
 
-                        <div id="pos-category-filter-bar" class="flex flex-wrap gap-2 mb-3"></div>
+                        <!-- Filter Kategori -->
+                        <div id="pos-category-filter-bar" class="flex flex-wrap gap-2 mb-3.5"></div>
 
+                        <!-- Pencarian Varian -->
                         <div class="relative mb-4">
                             <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                            <input type="text" id="pos-search-input" oninput="renderPosVariantCards(); lucide.createIcons();" placeholder="Cari varian... (misal: spicy mayo, jepang, pangsit, mix platter)" class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:ring-2 focus:ring-maroon-600 outline-none text-xs font-medium">
+                            <input type="text" id="pos-search-input" oninput="renderPosVariantCards(); lucide.createIcons();" placeholder="Cari menu... (misal: spicy mayo, jepang, pangsit, mix platter)" class="w-full pl-10 pr-4 py-2.5 rounded-2xl border border-stone-200 bg-stone-50/80 focus:bg-white focus:ring-2 focus:ring-maroon-600/20 focus:border-maroon-600 outline-none text-xs font-medium transition">
                         </div>
 
-                        <div id="pos-variant-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                        <!-- Grid Kartu Varian -->
+                        <div id="pos-variant-cards" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
                     </div>
 
-                    <div class="bg-white rounded-2xl border border-stone-200 shadow-xs p-4 sm:p-5">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-stone-100">
+                    <!-- Riwayat Transaksi Hari Ini -->
+                    <div class="bg-white rounded-3xl border border-stone-200/80 shadow-soft p-4 sm:p-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3.5 border-b border-stone-100">
                             <div>
-                                <h2 class="text-base font-bold text-stone-900 flex items-center gap-2">
-                                    <i data-lucide="receipt" class="w-4 h-4 text-maroon-700"></i>
+                                <h2 class="text-base font-display font-extrabold text-stone-900 flex items-center gap-2">
+                                    <span class="bg-maroon-50 text-maroon-700 p-1.5 rounded-xl"><i data-lucide="receipt" class="w-4 h-4"></i></span>
                                     Riwayat Transaksi Hari Ini
                                 </h2>
-                                <p class="text-xs text-stone-500">Tersimpan langsung di sheet <strong>Penjualan</strong> Google Sheets.</p>
+                                <p class="text-xs text-stone-500 mt-0.5">Tersimpan langsung di sheet <strong>Penjualan</strong>.</p>
                             </div>
                             <div class="flex items-center gap-2 self-start sm:self-auto">
                                 <span id="today-sales-badge" class="bg-maroon-50 text-maroon-800 border border-maroon-200 text-xs font-bold px-3 py-1 rounded-full">
@@ -407,19 +519,19 @@
                     </div>
                 </div>
 
-                <!-- Keranjang Belanja -->
-                <div class="lg:col-span-5 bg-white rounded-2xl border-2 border-maroon-700/20 shadow-md p-4 sm:p-5 lg:sticky lg:top-28">
-                    <div class="flex items-center justify-between mb-3 pb-3 border-b border-stone-100">
-                        <div class="flex items-center gap-2.5">
-                            <div class="bg-maroon-700 text-white p-2 rounded-xl">
+                <!-- Kanan: Keranjang Belanja Sticky -->
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-maroon-200/80 shadow-soft-lg p-4 sm:p-6 lg:sticky lg:top-28">
+                    <div class="flex items-center justify-between mb-3.5 pb-3.5 border-b border-stone-100">
+                        <div class="flex items-center gap-3">
+                            <div class="bg-gradient-to-br from-maroon-700 to-maroon-900 text-white p-2.5 rounded-2xl shadow-sm">
                                 <i data-lucide="shopping-cart" class="w-4 h-4"></i>
                             </div>
                             <div>
-                                <h2 id="cart-customer-title" class="text-base font-extrabold text-stone-900">Keranjang — Pembeli 1</h2>
-                                <p class="text-xs text-stone-500">Atur jumlah beli & harga normal/promo per item</p>
+                                <h2 id="cart-customer-title" class="text-base font-display font-extrabold text-stone-900">Keranjang — Pembeli 1</h2>
+                                <p class="text-xs text-stone-500">Atur porsi & harga normal/promo per item</p>
                             </div>
                         </div>
-                        <button type="button" onclick="clearActiveCart()" class="text-xs font-semibold text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-lg transition">
+                        <button type="button" onclick="clearActiveCart()" class="text-xs font-semibold text-red-600 hover:bg-red-50 px-2.5 py-1.5 rounded-xl transition">
                             Kosongkan
                         </button>
                     </div>
@@ -427,32 +539,32 @@
                     <div id="cart-items-container" class="space-y-3 max-h-[340px] overflow-y-auto pr-1 my-3"></div>
 
                     <!-- Metode Pembayaran -->
-                    <div class="mt-3 pt-3 border-t border-stone-100 space-y-2.5">
+                    <div class="mt-3.5 pt-3.5 border-t border-stone-100 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <label class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider">Metode Pembayaran</label>
-                            <span id="payment-mode-badge" class="text-[10px] font-bold text-maroon-700 bg-maroon-50 px-2 py-0.5 rounded">100% Cash</span>
+                            <span id="payment-mode-badge" class="text-[10px] font-bold text-maroon-700 bg-maroon-50 border border-maroon-100 px-2.5 py-0.5 rounded-full">100% Cash</span>
                         </div>
                         <div class="grid grid-cols-4 gap-1.5" id="payment-method-buttons">
                             <button type="button" onclick="setActivePaymentMode('CASH')" data-pay-mode="CASH" class="pay-mode-btn py-2 px-2 rounded-xl text-xs font-extrabold border bg-maroon-700 text-white border-maroon-700 transition">
                                 Cash
                             </button>
-                            <button type="button" onclick="setActivePaymentMode('QRIS')" data-pay-mode="QRIS" class="pay-mode-btn py-2 px-2 rounded-xl text-xs font-bold border bg-stone-50 text-stone-700 border-stone-300 hover:bg-stone-100 transition">
+                            <button type="button" onclick="setActivePaymentMode('QRIS')" data-pay-mode="QRIS" class="pay-mode-btn py-2 px-2 rounded-xl text-xs font-bold border bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100 transition">
                                 QRIS
                             </button>
-                            <button type="button" onclick="setActivePaymentMode('TRANSFER')" data-pay-mode="TRANSFER" class="pay-mode-btn py-2 px-2 rounded-xl text-xs font-bold border bg-stone-50 text-stone-700 border-stone-300 hover:bg-stone-100 transition">
+                            <button type="button" onclick="setActivePaymentMode('TRANSFER')" data-pay-mode="TRANSFER" class="pay-mode-btn py-2 px-2 rounded-xl text-xs font-bold border bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100 transition">
                                 Transfer
                             </button>
-                            <button type="button" onclick="setActivePaymentMode('SPLIT')" data-pay-mode="SPLIT" class="pay-mode-btn py-2 px-1.5 rounded-xl text-xs font-bold border bg-stone-50 text-amber-900 border-amber-300 hover:bg-amber-50 transition">
+                            <button type="button" onclick="setActivePaymentMode('SPLIT')" data-pay-mode="SPLIT" class="pay-mode-btn py-2 px-1.5 rounded-xl text-xs font-bold border bg-amber-50/60 text-amber-900 border-amber-200 hover:bg-amber-100/70 transition">
                                 Campuran
                             </button>
                         </div>
 
-                        <div id="payment-cash-only-box" class="bg-stone-50 p-2.5 rounded-xl border border-stone-200 space-y-1.5">
+                        <div id="payment-cash-only-box" class="bg-stone-50/90 p-3 rounded-2xl border border-stone-200/80 space-y-1.5">
                             <div class="flex items-center justify-between gap-2">
                                 <span class="text-[11px] font-semibold text-stone-600">Uang Cash Diterima:</span>
                                 <div class="relative w-36">
                                     <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-stone-400">Rp</span>
-                                    <input type="number" id="pay-cash-received" min="0" oninput="updateCashReceivedInput(this.value)" placeholder="Uang Pas" class="w-full pl-7 pr-2 py-1 rounded-lg border border-stone-300 bg-white text-right text-xs font-extrabold text-stone-900 outline-none focus:ring-2 focus:ring-maroon-600">
+                                    <input type="number" id="pay-cash-received" min="0" oninput="updateCashReceivedInput(this.value)" placeholder="Uang Pas" class="w-full pl-7 pr-2.5 py-1.5 rounded-xl border border-stone-300 bg-white text-right text-xs font-extrabold text-stone-900 outline-none focus:ring-2 focus:ring-maroon-600/20 focus:border-maroon-600">
                                 </div>
                             </div>
                             <div class="flex items-center justify-between text-[11px]">
@@ -461,35 +573,36 @@
                             </div>
                         </div>
 
-                        <div id="payment-split-box" class="hidden bg-amber-50/70 p-2.5 rounded-xl border border-amber-300 space-y-2">
+                        <div id="payment-split-box" class="hidden bg-amber-50/70 p-3 rounded-2xl border border-amber-200 space-y-2">
                             <p class="text-[10px] font-bold text-amber-900">Masukkan nominal masing-masing metode (contoh: QRIS 28.000 + Cash 35.000):</p>
                             <div class="grid grid-cols-3 gap-1.5">
                                 <div>
                                     <label class="block text-[10px] font-bold text-stone-600 mb-0.5">Cash (Rp)</label>
-                                    <input type="number" id="split-cash-input" min="0" oninput="updateSplitPaymentInputs()" placeholder="0" class="w-full px-2 py-1.5 rounded-lg border border-stone-300 bg-white text-right text-xs font-extrabold text-stone-900">
+                                    <input type="number" id="split-cash-input" min="0" oninput="updateSplitPaymentInputs()" placeholder="0" class="w-full px-2 py-1.5 rounded-xl border border-stone-300 bg-white text-right text-xs font-extrabold text-stone-900">
                                 </div>
                                 <div>
                                     <label class="block text-[10px] font-bold text-stone-600 mb-0.5">QRIS (Rp)</label>
-                                    <input type="number" id="split-qris-input" min="0" oninput="updateSplitPaymentInputs()" placeholder="0" class="w-full px-2 py-1.5 rounded-lg border border-stone-300 bg-white text-right text-xs font-extrabold text-stone-900">
+                                    <input type="number" id="split-qris-input" min="0" oninput="updateSplitPaymentInputs()" placeholder="0" class="w-full px-2 py-1.5 rounded-xl border border-stone-300 bg-white text-right text-xs font-extrabold text-stone-900">
                                 </div>
                                 <div>
                                     <label class="block text-[10px] font-bold text-stone-600 mb-0.5">Transfer (Rp)</label>
-                                    <input type="number" id="split-transfer-input" min="0" oninput="updateSplitPaymentInputs()" placeholder="0" class="w-full px-2 py-1.5 rounded-lg border border-stone-300 bg-white text-right text-xs font-extrabold text-stone-900">
+                                    <input type="number" id="split-transfer-input" min="0" oninput="updateSplitPaymentInputs()" placeholder="0" class="w-full px-2 py-1.5 rounded-xl border border-stone-300 bg-white text-right text-xs font-extrabold text-stone-900">
                                 </div>
                             </div>
-                            <div class="flex items-center justify-between text-[11px] pt-1 border-t border-amber-200">
+                            <div class="flex items-center justify-between text-[11px] pt-1 border-t border-amber-200/80">
                                 <span id="split-status-label" class="font-semibold text-stone-600">Total Input: Rp 0</span>
                                 <span id="split-diff-label" class="font-extrabold text-maroon-700">Kurang: Rp 0</span>
                             </div>
                         </div>
                     </div>
 
-                    <div class="mt-2.5 pt-2.5 border-t border-stone-100">
+                    <div class="mt-3 pt-3 border-t border-stone-100">
                         <label for="cart-note" class="block text-[11px] font-bold text-stone-500 uppercase tracking-wider mb-1">Catatan Pesanan (Opsional)</label>
-                        <input type="text" id="cart-note" oninput="updateActiveCartNote(this.value)" placeholder="Misal: Bungkus terpisah / Reseller Ibu Ani" class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 focus:border-maroon-600 outline-none text-xs font-medium">
+                        <input type="text" id="cart-note" oninput="updateActiveCartNote(this.value)" placeholder="Misal: Bungkus terpisah / Pedas ekstra" class="w-full px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50/70 focus:bg-white focus:ring-2 focus:ring-maroon-600/20 focus:border-maroon-600 outline-none text-xs font-medium transition">
                     </div>
 
-                    <div class="bg-stone-900 text-white p-4 rounded-xl mt-3.5 space-y-1.5">
+                    <!-- Box Total Pembayaran -->
+                    <div class="bg-gradient-to-br from-maroon-950 via-stone-900 to-stone-900 text-white p-4 rounded-2xl mt-4 space-y-1.5 shadow-inner border border-maroon-900/50">
                         <div class="flex justify-between text-xs text-stone-400">
                             <span>Jumlah Varian Dipilih</span>
                             <span id="cart-summary-variants" class="font-bold text-stone-200">0 Varian</span>
@@ -502,14 +615,14 @@
                             <span>Total Stok Jenis Berkurang</span>
                             <span id="cart-summary-pcs" class="font-bold text-amber-300">0 pcs</span>
                         </div>
-                        <div class="pt-2 border-t border-stone-700/80 flex items-center justify-between">
+                        <div class="pt-2.5 mt-1 border-t border-white/10 flex items-center justify-between">
                             <span class="text-xs font-bold uppercase tracking-wider text-stone-300">Total Bayar</span>
-                            <span id="cart-summary-total" class="text-xl sm:text-2xl font-extrabold text-gold-400">Rp 0</span>
+                            <span id="cart-summary-total" class="text-xl sm:text-2xl font-display font-extrabold text-gold-400">Rp 0</span>
                         </div>
                     </div>
 
-                    <button type="button" onclick="checkoutActiveCart()" class="w-full mt-3.5 py-3.5 px-4 bg-maroon-700 hover:bg-maroon-800 active:scale-[0.99] text-white font-extrabold rounded-xl shadow-md shadow-maroon-700/25 flex items-center justify-center gap-2 transition">
-                        <i data-lucide="cloud-upload" class="w-5 h-5"></i>
+                    <button type="button" onclick="checkoutActiveCart()" class="w-full mt-4 py-3.5 px-4 bg-gradient-to-r from-maroon-800 via-maroon-700 to-maroon-600 hover:from-maroon-900 hover:to-maroon-700 active:scale-[0.99] text-white font-display font-extrabold rounded-2xl shadow-maroon-glow flex items-center justify-center gap-2 transition">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
                         <span>Simpan Transaksi & Cetak Struk</span>
                     </button>
                 </div>
@@ -519,62 +632,62 @@
         <!-- =================================================================== -->
         <!-- TAB 2: KULAKAN PER JENIS PRODUK                                     -->
         <!-- =================================================================== -->
-        <section id="tab-kulakan" class="tab-content hidden space-y-6">
+        <section id="tab-kulakan" class="tab-content hidden space-y-6 animate-fade-up">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-5 bg-white rounded-2xl border border-stone-200 shadow-xs p-5 sm:p-6 h-fit">
-                    <div class="flex items-center gap-2.5 mb-4 pb-3 border-b border-stone-100">
-                        <div class="bg-gold-500 text-maroon-950 p-2 rounded-xl">
+                <div class="lg:col-span-5 bg-white rounded-3xl border border-stone-200/80 shadow-soft p-5 sm:p-6 h-fit">
+                    <div class="flex items-center gap-3 mb-4 pb-3.5 border-b border-stone-100">
+                        <div class="bg-gold-500 text-maroon-950 p-2.5 rounded-2xl shadow-xs">
                             <i data-lucide="truck" class="w-4 h-4"></i>
                         </div>
                         <div>
-                            <h2 class="text-base font-bold text-stone-900">Input Kulakan Per Jenis Produk</h2>
-                            <p class="text-xs text-stone-500">Tambah stok ke Dimsum, Dimsum Goreng, atau Dimsum Pangsit</p>
+                            <h2 class="text-base font-display font-extrabold text-stone-900">Input Kulakan Per Jenis Produk</h2>
+                            <p class="text-xs text-stone-500">Tambah stok ke Dimsum, Dimsum Goreng, atau Pangsit</p>
                         </div>
                     </div>
 
                     <form id="restock-form" class="space-y-4">
                         <div>
-                            <label for="restock-category" class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Pilih Jenis Produk</label>
-                            <select id="restock-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:ring-2 focus:ring-gold-500 outline-none text-sm font-bold"></select>
+                            <label for="restock-category" class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1.5">Pilih Jenis Produk</label>
+                            <select id="restock-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:ring-2 focus:ring-gold-500 outline-none text-sm font-bold transition"></select>
                         </div>
 
                         <div>
-                            <div class="flex justify-between items-center mb-1">
-                                <label for="restock-qty" class="block text-xs font-semibold text-stone-600 uppercase tracking-wider">Jumlah Kulakan Masuk</label>
-                                <span id="restock-current-badge" class="text-xs font-semibold text-stone-600 bg-stone-100 px-2 py-0.5 rounded-md">Stok saat ini: 0</span>
+                            <div class="flex justify-between items-center mb-1.5">
+                                <label for="restock-qty" class="block text-xs font-bold text-stone-600 uppercase tracking-wider">Jumlah Kulakan Masuk</label>
+                                <span id="restock-current-badge" class="text-xs font-semibold text-maroon-800 bg-maroon-50 px-2.5 py-0.5 rounded-full">Stok saat ini: 0</span>
                             </div>
                             <div class="relative">
-                                <input type="number" id="restock-qty" min="1" placeholder="Contoh: 500" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-gold-500 outline-none text-base font-bold text-stone-900">
-                                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-stone-400">STOK</span>
+                                <input type="number" id="restock-qty" min="1" placeholder="Contoh: 500" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-gold-500 outline-none text-base font-extrabold text-stone-900 transition">
+                                <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-bold text-stone-400">PCS</span>
                             </div>
-                            <div class="flex flex-wrap gap-1.5 mt-2">
-                                <button type="button" onclick="setRestockQty(100)" class="text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-700 px-2.5 py-1 rounded-lg transition">+100</button>
-                                <button type="button" onclick="setRestockQty(200)" class="text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-700 px-2.5 py-1 rounded-lg transition">+200</button>
-                                <button type="button" onclick="setRestockQty(300)" class="text-xs font-semibold bg-stone-100 hover:bg-stone-200 text-stone-700 px-2.5 py-1 rounded-lg transition">+300</button>
-                                <button type="button" onclick="setRestockQty(500)" class="text-xs font-semibold bg-amber-100 hover:bg-amber-200 text-amber-900 px-2.5 py-1 rounded-lg transition">+500</button>
+                            <div class="flex flex-wrap gap-1.5 mt-2.5">
+                                <button type="button" onclick="setRestockQty(100)" class="text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 px-3 py-1.5 rounded-xl transition">+100</button>
+                                <button type="button" onclick="setRestockQty(200)" class="text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 px-3 py-1.5 rounded-xl transition">+200</button>
+                                <button type="button" onclick="setRestockQty(300)" class="text-xs font-bold bg-stone-100 hover:bg-stone-200 text-stone-700 px-3 py-1.5 rounded-xl transition">+300</button>
+                                <button type="button" onclick="setRestockQty(500)" class="text-xs font-bold bg-amber-100 hover:bg-amber-200 text-amber-900 px-3 py-1.5 rounded-xl transition">+500</button>
                             </div>
                         </div>
 
                         <div>
-                            <label for="restock-note" class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Catatan / Keterangan</label>
-                            <input type="text" id="restock-note" value="Kulakan dari Pusat" placeholder="Misal: Kulakan dari Pusat" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-gold-500 outline-none text-sm">
+                            <label for="restock-note" class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1.5">Catatan / Keterangan</label>
+                            <input type="text" id="restock-note" value="Kulakan dari Pusat" placeholder="Misal: Kulakan dari Pusat" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 focus:ring-2 focus:ring-gold-500 outline-none text-sm transition">
                         </div>
 
-                        <button type="submit" class="w-full py-3.5 px-4 bg-gold-500 hover:bg-gold-600 active:scale-[0.99] text-maroon-950 font-extrabold rounded-xl shadow-md shadow-gold-500/20 flex items-center justify-center gap-2 transition">
+                        <button type="submit" class="w-full py-3.5 px-4 bg-gradient-to-r from-gold-500 to-gold-400 hover:from-gold-600 hover:to-gold-500 active:scale-[0.99] text-maroon-950 font-display font-extrabold rounded-2xl shadow-md flex items-center justify-center gap-2 transition">
                             <i data-lucide="plus-circle" class="w-5 h-5"></i>
-                            <span>Tambah Stok Jenis ke Google Sheets</span>
+                            <span>Tambah Stok ke Google Sheets</span>
                         </button>
                     </form>
                 </div>
 
-                <div class="lg:col-span-7 bg-white rounded-2xl border border-stone-200 shadow-xs p-5 sm:p-6">
-                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+                <div class="lg:col-span-7 bg-white rounded-3xl border border-stone-200/80 shadow-soft p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4 pb-3.5 border-b border-stone-100">
                         <div>
-                            <h2 class="text-base font-bold text-stone-900 flex items-center gap-2">
-                                <i data-lucide="history" class="w-4 h-4 text-gold-600"></i>
+                            <h2 class="text-base font-display font-extrabold text-stone-900 flex items-center gap-2">
+                                <span class="bg-amber-50 text-amber-600 p-1.5 rounded-xl"><i data-lucide="history" class="w-4 h-4"></i></span>
                                 Riwayat Barang Masuk (Kulakan Per Jenis)
                             </h2>
-                            <p class="text-xs text-stone-500">Tercatat otomatis di sheet <strong>Kulakan</strong></p>
+                            <p class="text-xs text-stone-500 mt-0.5">Tercatat otomatis di sheet <strong>Kulakan</strong></p>
                         </div>
                     </div>
 
@@ -582,11 +695,11 @@
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="border-b border-stone-200 text-[11px] font-bold text-stone-500 uppercase tracking-wider bg-stone-50/80">
-                                    <th class="py-2.5 px-3 rounded-tl-lg">Tanggal & Waktu</th>
-                                    <th class="py-2.5 px-3">Jenis Produk</th>
-                                    <th class="py-2.5 px-3 text-right">Jumlah Masuk</th>
-                                    <th class="py-2.5 px-3">Keterangan</th>
-                                    <th class="py-2.5 px-3 text-center rounded-tr-lg">Aksi</th>
+                                    <th class="py-3 px-3 rounded-tl-xl">Tanggal & Waktu</th>
+                                    <th class="py-3 px-3">Jenis Produk</th>
+                                    <th class="py-3 px-3 text-right">Jumlah Masuk</th>
+                                    <th class="py-3 px-3">Keterangan</th>
+                                    <th class="py-3 px-3 text-center rounded-tr-xl">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="restock-history-tbody" class="divide-y divide-stone-100 text-sm"></tbody>
@@ -599,15 +712,15 @@
         <!-- =================================================================== -->
         <!-- TAB 3: LAPORAN & PENDAPATAN PER JENIS & PER VARIAN                  -->
         <!-- =================================================================== -->
-        <section id="tab-laporan" class="tab-content hidden space-y-6">
-            <div class="bg-white rounded-2xl border border-stone-200 shadow-xs p-5 sm:p-6 space-y-6">
+        <section id="tab-laporan" class="tab-content hidden space-y-6 animate-fade-up">
+            <div class="bg-white rounded-3xl border border-stone-200/80 shadow-soft p-5 sm:p-6 space-y-6">
                 <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-stone-100">
                     <div>
-                        <h2 class="text-lg font-bold text-stone-900 flex items-center gap-2">
-                            <i data-lucide="file-spreadsheet" class="w-5 h-5 text-maroon-700"></i>
-                            Rekapitulasi Stok Global, Per Jenis & Pendapatan Varian
+                        <h2 class="text-lg font-display font-extrabold text-stone-900 flex items-center gap-2.5">
+                            <span class="bg-maroon-50 text-maroon-700 p-2 rounded-xl"><i data-lucide="file-spreadsheet" class="w-5 h-5"></i></span>
+                            Rekapitulasi Stok Global, Jenis & Pendapatan
                         </h2>
-                        <p class="text-xs text-stone-500 mt-0.5">Menampilkan sisa stok tiap Jenis Produk serta pendapatan harian dari tiap varian.</p>
+                        <p class="text-xs text-stone-500 mt-1">Menampilkan sisa stok tiap Jenis Produk serta pendapatan dari tiap varian.</p>
                     </div>
 
                     <div class="flex flex-wrap items-center gap-2.5">
@@ -623,7 +736,7 @@
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center justify-between gap-3 bg-stone-50 p-3.5 rounded-xl border border-stone-200/70">
+                <div class="flex flex-wrap items-center justify-between gap-3 bg-maroon-50/50 p-3.5 rounded-2xl border border-maroon-100">
                     <div class="text-xs text-stone-600">
                         Periode Laporan: <strong id="report-period-label" class="text-maroon-800">Hari Ini</strong>
                     </div>
@@ -644,19 +757,19 @@
                         <i data-lucide="layers" class="w-4 h-4"></i>
                         1. Ringkasan Stok & Pendapatan Per Jenis Produk (Stok Global)
                     </h3>
-                    <div class="overflow-x-auto rounded-xl border border-stone-200">
+                    <div class="overflow-x-auto rounded-2xl border border-stone-200">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="bg-maroon-900 text-white text-xs uppercase tracking-wider">
-                                    <th class="py-3 px-4 font-bold">Jenis Produk</th>
-                                    <th class="py-3 px-4 font-bold text-right">Kulakan Masuk</th>
-                                    <th class="py-3 px-4 font-bold text-right">Terjual</th>
-                                    <th class="py-3 px-4 font-bold text-right">Sisa Stok Saat Ini</th>
-                                    <th class="py-3 px-4 font-bold text-right">Total Pendapatan Jenis</th>
+                                <tr class="bg-gradient-to-r from-maroon-900 to-maroon-800 text-white text-xs uppercase tracking-wider">
+                                    <th class="py-3.5 px-4 font-bold">Jenis Produk</th>
+                                    <th class="py-3.5 px-4 font-bold text-right">Kulakan Masuk</th>
+                                    <th class="py-3.5 px-4 font-bold text-right">Terjual</th>
+                                    <th class="py-3.5 px-4 font-bold text-right">Sisa Stok Saat Ini</th>
+                                    <th class="py-3.5 px-4 font-bold text-right">Total Pendapatan Jenis</th>
                                 </tr>
                             </thead>
                             <tbody id="report-category-tbody" class="divide-y divide-stone-200 text-sm bg-white"></tbody>
-                            <tfoot id="report-category-tfoot" class="bg-amber-50 border-t-2 border-maroon-800 font-extrabold text-stone-900 text-sm"></tfoot>
+                            <tfoot id="report-category-tfoot" class="bg-amber-50/80 border-t-2 border-maroon-800 font-extrabold text-stone-900 text-sm"></tfoot>
                         </table>
                     </div>
                 </div>
@@ -666,15 +779,15 @@
                         <i data-lucide="list" class="w-4 h-4"></i>
                         2. Rincian Penjualan & Pendapatan Per Varian
                     </h3>
-                    <div class="overflow-x-auto rounded-xl border border-stone-200">
+                    <div class="overflow-x-auto rounded-2xl border border-stone-200">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="bg-stone-800 text-white text-xs uppercase tracking-wider">
-                                    <th class="py-3 px-4 font-bold">Jenis</th>
-                                    <th class="py-3 px-4 font-bold">Nama Varian</th>
-                                    <th class="py-3 px-4 font-bold text-right">Harga Normal</th>
-                                    <th class="py-3 px-4 font-bold text-right">Terjual</th>
-                                    <th class="py-3 px-4 font-bold text-right">Total Pendapatan Varian</th>
+                                    <th class="py-3.5 px-4 font-bold">Jenis</th>
+                                    <th class="py-3.5 px-4 font-bold">Nama Varian</th>
+                                    <th class="py-3.5 px-4 font-bold text-right">Harga Normal</th>
+                                    <th class="py-3.5 px-4 font-bold text-right">Terjual</th>
+                                    <th class="py-3.5 px-4 font-bold text-right">Total Pendapatan Varian</th>
                                 </tr>
                             </thead>
                             <tbody id="report-variant-tbody" class="divide-y divide-stone-200 text-sm bg-white"></tbody>
@@ -688,7 +801,7 @@
                         <span class="text-xs font-bold text-stone-500 uppercase tracking-wider">Pratinjau Format Pesan WhatsApp</span>
                         <button onclick="copyReportToWhatsApp()" class="text-xs font-semibold text-emerald-700 hover:underline">Salin Teks</button>
                     </div>
-                    <textarea id="wa-preview-box" readonly rows="11" class="w-full p-3.5 rounded-xl bg-stone-100 border border-stone-200 text-xs font-mono text-stone-700 focus:outline-none"></textarea>
+                    <textarea id="wa-preview-box" readonly rows="11" class="w-full p-4 rounded-2xl bg-stone-50 border border-stone-200 text-xs font-mono text-stone-700 focus:outline-none"></textarea>
                 </div>
             </div>
         </section>
@@ -696,15 +809,15 @@
         <!-- =================================================================== -->
         <!-- TAB 4: KELOLA JENIS & VARIAN DIMSUM                                 -->
         <!-- =================================================================== -->
-        <section id="tab-varian" class="tab-content hidden space-y-6">
-            <div class="bg-white rounded-2xl border border-stone-200 shadow-xs p-5 sm:p-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3 border-b border-stone-100">
+        <section id="tab-varian" class="tab-content hidden space-y-6 animate-fade-up">
+            <div class="bg-white rounded-3xl border border-stone-200/80 shadow-soft p-5 sm:p-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4 pb-3.5 border-b border-stone-100">
                     <div>
-                        <h2 class="text-base font-bold text-stone-900 flex items-center gap-2">
-                            <i data-lucide="layers" class="w-4 h-4 text-maroon-700"></i>
+                        <h2 class="text-base font-display font-extrabold text-stone-900 flex items-center gap-2">
+                            <span class="bg-maroon-50 text-maroon-700 p-1.5 rounded-xl"><i data-lucide="layers" class="w-4 h-4"></i></span>
                             Daftar Jenis Produk (Sumber Stok Utama)
                         </h2>
-                        <p class="text-xs text-stone-500">Total stok dari seluruh Jenis di bawah ini membentuk <strong>Stok Produk Global</strong>.</p>
+                        <p class="text-xs text-stone-500 mt-0.5">Total stok dari seluruh Jenis di bawah ini membentuk <strong>Stok Produk Global</strong>.</p>
                     </div>
                 </div>
 
@@ -712,51 +825,51 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <div class="lg:col-span-4 bg-white rounded-2xl border border-stone-200 shadow-xs p-5 sm:p-6 h-fit">
-                    <div class="flex items-center gap-2.5 mb-4 pb-3 border-b border-stone-100">
-                        <div class="bg-maroon-700 text-white p-2 rounded-xl">
+                <div class="lg:col-span-4 bg-white rounded-3xl border border-stone-200/80 shadow-soft p-5 sm:p-6 h-fit">
+                    <div class="flex items-center gap-3 mb-4 pb-3.5 border-b border-stone-100">
+                        <div class="bg-maroon-700 text-white p-2.5 rounded-2xl shadow-xs">
                             <i data-lucide="plus" class="w-4 h-4"></i>
                         </div>
                         <div>
-                            <h2 class="text-base font-bold text-stone-900">Tambah Varian Baru</h2>
+                            <h2 class="text-base font-display font-extrabold text-stone-900">Tambah Varian Baru</h2>
                             <p class="text-xs text-stone-500">Daftarkan menu baru di bawah Jenis produk</p>
                         </div>
                     </div>
 
                     <form id="add-variant-form" class="space-y-3.5">
                         <div>
-                            <label for="new-variant-category" class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Pilih Jenis Produk</label>
-                            <select id="new-variant-category" onchange="syncNewVariantDefaultDeductions()" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-bold"></select>
+                            <label for="new-variant-category" class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">Pilih Jenis Produk</label>
+                            <select id="new-variant-category" onchange="syncNewVariantDefaultDeductions()" required class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 bg-stone-50 focus:bg-white focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-bold transition"></select>
                         </div>
 
                         <div>
-                            <label for="new-variant-subgroup" class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Kelompok Rasa / Sub-Varian</label>
-                            <input type="text" id="new-variant-subgroup" placeholder="Misal: Spicy Mayo / Ori / Mix Platter" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-medium">
+                            <label for="new-variant-subgroup" class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">Kelompok Rasa / Sub-Varian</label>
+                            <input type="text" id="new-variant-subgroup" placeholder="Misal: Spicy Mayo / Ori / Mix Platter" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-medium transition">
                         </div>
 
                         <div>
-                            <label for="new-variant-name" class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Nama Varian Dimsum</label>
-                            <input type="text" id="new-variant-name" required placeholder="Misal: Spicy Mayo Isi 10" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-medium">
+                            <label for="new-variant-name" class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">Nama Varian Dimsum</label>
+                            <input type="text" id="new-variant-name" required placeholder="Misal: Spicy Mayo Isi 10" class="w-full px-3.5 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-medium transition">
                         </div>
 
                         <div class="grid grid-cols-2 gap-2.5">
                             <div>
-                                <label for="new-variant-price" class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Harga Normal (Rp)</label>
-                                <input type="number" id="new-variant-price" min="0" required placeholder="20000" class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-bold">
+                                <label for="new-variant-price" class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">Harga Normal (Rp)</label>
+                                <input type="number" id="new-variant-price" min="0" required placeholder="20000" class="w-full px-3 py-2 rounded-xl border border-stone-300 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-bold transition">
                             </div>
 
                             <div>
-                                <label for="new-variant-promo-price" class="block text-xs font-semibold text-stone-600 uppercase tracking-wider mb-1">Harga Promo (Rp)</label>
-                                <input type="number" id="new-variant-promo-price" min="0" placeholder="18000" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50/40 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-bold">
+                                <label for="new-variant-promo-price" class="block text-xs font-bold text-stone-600 uppercase tracking-wider mb-1">Harga Promo (Rp)</label>
+                                <input type="number" id="new-variant-promo-price" min="0" placeholder="18000" class="w-full px-3 py-2 rounded-xl border border-amber-300 bg-amber-50/40 focus:ring-2 focus:ring-maroon-600 outline-none text-sm font-bold transition">
                             </div>
                         </div>
 
-                        <div class="p-3 rounded-xl bg-stone-50 border border-stone-200 space-y-2">
+                        <div class="p-3.5 rounded-2xl bg-stone-50 border border-stone-200/80 space-y-2">
                             <p class="text-[11px] font-bold text-stone-700 uppercase tracking-wider">Potongan Stok (Pcs) Per 1 Porsi</p>
                             <div id="new-variant-deductions-inputs" class="grid grid-cols-3 gap-2"></div>
                         </div>
 
-                        <button type="submit" class="w-full py-3 px-4 bg-maroon-700 hover:bg-maroon-800 text-white font-bold rounded-xl shadow-sm flex items-center justify-center gap-2 transition">
+                        <button type="submit" class="w-full py-3 px-4 bg-maroon-700 hover:bg-maroon-800 text-white font-display font-bold rounded-2xl shadow-sm flex items-center justify-center gap-2 transition">
                             <i data-lucide="save" class="w-4 h-4"></i>
                             <span>Simpan Varian ke Sheets</span>
                         </button>
@@ -764,11 +877,11 @@
 
                     <div class="mt-8 pt-5 border-t border-stone-200">
                         <h3 class="text-xs font-bold text-stone-500 uppercase tracking-wider mb-2">Pengaturan Database Google Sheets</h3>
-                        <p class="text-xs text-stone-500 mb-3 leading-relaxed">Muat struktur lengkap <strong>DIMSUM NARAWI</strong> atau hapus seluruh riwayat transaksi penjualan.</p>
+                        <p class="text-xs text-stone-500 mb-3 leading-relaxed">Muat struktur lengkap <strong>NARAWI REMBANG</strong> atau hapus seluruh riwayat transaksi penjualan.</p>
                         <div class="flex flex-col gap-2">
-                            <button type="button" onclick="confirmResetDatabase('narawi_default')" class="w-full py-2.5 px-3 bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition">
+                            <button type="button" onclick="confirmResetDatabase('narawi_default')" class="w-full py-2.5 px-3 bg-amber-100/80 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition">
                                 <i data-lucide="sparkles" class="w-4 h-4"></i>
-                                <span>Muat Struktur Lengkap DIMSUM NARAWI</span>
+                                <span>Muat Struktur Lengkap NARAWI REMBANG</span>
                             </button>
                             <button type="button" onclick="confirmClearSalesHistory('all')" class="w-full py-2.5 px-3 bg-red-50 hover:bg-red-100 text-red-700 border border-red-200 text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition">
                                 <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
@@ -782,11 +895,11 @@
                     </div>
                 </div>
 
-                <div class="lg:col-span-8 bg-white rounded-2xl border border-stone-200 shadow-xs p-5 sm:p-6">
-                    <div class="flex items-center justify-between mb-4 pb-3 border-b border-stone-100">
+                <div class="lg:col-span-8 bg-white rounded-3xl border border-stone-200/80 shadow-soft p-5 sm:p-6">
+                    <div class="flex items-center justify-between mb-4 pb-3.5 border-b border-stone-100">
                         <div>
-                            <h2 class="text-base font-bold text-stone-900">Daftar Varian DIMSUM NARAWI</h2>
-                            <p class="text-xs text-stone-500">Menampilkan kelompok rasa, harga, dan rincian potongan pcs stok per Jenis</p>
+                            <h2 class="text-base font-display font-extrabold text-stone-900">Daftar Varian NARAWI REMBANG</h2>
+                            <p class="text-xs text-stone-500 mt-0.5">Menampilkan kelompok rasa, harga, dan rincian potongan pcs stok per Jenis</p>
                         </div>
                     </div>
 
@@ -794,12 +907,12 @@
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="border-b border-stone-200 text-[11px] font-bold text-stone-500 uppercase tracking-wider bg-stone-50/80">
-                                    <th class="py-3 px-3 rounded-tl-lg">Jenis / Kelompok</th>
+                                    <th class="py-3 px-3 rounded-tl-xl">Jenis / Kelompok</th>
                                     <th class="py-3 px-3">Nama Varian</th>
                                     <th class="py-3 px-3">Potongan Stok</th>
                                     <th class="py-3 px-3 text-right">Harga Normal</th>
                                     <th class="py-3 px-3 text-right">Harga Promo</th>
-                                    <th class="py-3 px-3 text-center rounded-tr-lg">Aksi</th>
+                                    <th class="py-3 px-3 text-center rounded-tr-xl">Aksi</th>
                                 </tr>
                             </thead>
                             <tbody id="variants-list-tbody" class="divide-y divide-stone-100 text-sm"></tbody>
@@ -812,30 +925,30 @@
         <!-- =================================================================== -->
         <!-- TAB 5: PENGATURAN (KONEKSI DATABASE & PERANGKAT PRINTER)            -->
         <!-- =================================================================== -->
-        <section id="tab-pengaturan" class="tab-content hidden space-y-6">
+        <section id="tab-pengaturan" class="tab-content hidden space-y-6 animate-fade-up">
             <div class="max-w-2xl mx-auto space-y-5">
                 <!-- Level 1: Menu Utama Pengaturan -->
-                <div id="settings-view-main" class="bg-white rounded-2xl border border-stone-200 shadow-xs p-5 sm:p-6 space-y-5">
-                    <div class="flex items-center gap-2.5 pb-3 border-b border-stone-100">
-                        <div class="bg-maroon-700 text-white p-2 rounded-xl">
+                <div id="settings-view-main" class="bg-white rounded-3xl border border-stone-200/80 shadow-soft p-5 sm:p-6 space-y-5">
+                    <div class="flex items-center gap-3 pb-3.5 border-b border-stone-100">
+                        <div class="bg-maroon-700 text-white p-2.5 rounded-2xl shadow-xs">
                             <i data-lucide="settings" class="w-4 h-4"></i>
                         </div>
                         <div>
-                            <h2 class="text-base font-bold text-stone-900">Pengaturan Aplikasi</h2>
-                            <p class="text-xs text-stone-500">Konfigurasi koneksi Google Sheets & printer termal</p>
+                            <h2 class="text-base font-display font-extrabold text-stone-900">Pengaturan Aplikasi</h2>
+                            <p class="text-xs text-stone-500">Konfigurasi koneksi Google Sheets & printer termal 58mm</p>
                         </div>
                     </div>
 
                     <!-- Perangkat -->
                     <div class="space-y-2">
-                        <p class="text-[11px] font-bold text-stone-400 uppercase tracking-wider px-1">Perangkat</p>
+                        <p class="text-[11px] font-bold text-stone-400 uppercase tracking-wider px-1">Perangkat Keras</p>
                         <button type="button" onclick="openSettingsSubView('devices')" class="w-full flex items-center justify-between p-4 rounded-2xl border border-stone-200 bg-stone-50/60 hover:bg-maroon-50/40 hover:border-maroon-300 transition text-left">
                             <div class="flex items-center gap-3.5">
-                                <div class="bg-blue-600 text-white p-2.5 rounded-xl shadow-xs">
+                                <div class="bg-maroon-700 text-white p-2.5 rounded-2xl shadow-xs">
                                     <i data-lucide="printer" class="w-5 h-5"></i>
                                 </div>
                                 <div>
-                                    <p class="text-sm font-extrabold text-stone-900">Perangkat & Printer</p>
+                                    <p class="text-sm font-display font-extrabold text-stone-900">Perangkat & Printer Termal</p>
                                     <p id="settings-main-printer-subtitle" class="text-xs text-stone-500 mt-0.5">Belum ada printer terhubung</p>
                                 </div>
                             </div>
@@ -847,15 +960,15 @@
                     <div class="space-y-2.5 pt-2 border-t border-stone-100">
                         <div class="flex items-center justify-between px-1">
                             <p class="text-[11px] font-bold text-stone-400 uppercase tracking-wider">Koneksi Database Google Sheets (Vercel)</p>
-                            <span id="gas-api-status-badge" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-stone-100 text-stone-600">Mendeteksi...</span>
+                            <span id="gas-api-status-badge" class="text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-stone-100 text-stone-600">Mendeteksi...</span>
                         </div>
                         <div class="p-4 rounded-2xl border border-stone-200 bg-stone-50/70 space-y-2.5">
                             <p class="text-xs text-stone-600 leading-relaxed">
-                                Tempelkan <strong>URL Web App Google Apps Script</strong> (<code class="text-[11px] bg-white px-1 py-0.5 rounded border">https://script.google.com/macros/s/.../exec</code>) agar aplikasi Vercel ini membaca dan menyimpan data langsung ke Google Sheets Anda.
+                                Tempelkan <strong>URL Web App Google Apps Script</strong> (<code class="text-[11px] bg-white px-1.5 py-0.5 rounded border">https://script.google.com/macros/s/.../exec</code>) agar aplikasi Vercel ini membaca dan menyimpan data langsung ke Google Sheets Anda.
                             </p>
                             <div class="flex flex-col sm:flex-row gap-2">
-                                <input type="url" id="gas-api-url-input" placeholder="https://script.google.com/macros/s/KODE_ANDA/exec" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-medium outline-none focus:ring-2 focus:ring-maroon-600">
-                                <button type="button" onclick="saveGasApiUrlFromInput()" class="px-4 py-2 rounded-xl bg-maroon-700 hover:bg-maroon-800 text-white text-xs font-extrabold transition shrink-0">
+                                <input type="url" id="gas-api-url-input" placeholder="https://script.google.com/macros/s/KODE_ANDA/exec" class="flex-1 px-3.5 py-2.5 rounded-xl border border-stone-300 bg-white text-xs font-medium outline-none focus:ring-2 focus:ring-maroon-600">
+                                <button type="button" onclick="saveGasApiUrlFromInput()" class="px-4 py-2.5 rounded-xl bg-maroon-700 hover:bg-maroon-800 text-white text-xs font-extrabold transition shrink-0">
                                     Simpan & Hubungkan
                                 </button>
                             </div>
@@ -864,26 +977,26 @@
                 </div>
 
                 <!-- Level 2: Perangkat & Printer -->
-                <div id="settings-view-devices" class="hidden bg-white rounded-2xl border border-stone-200 shadow-xs p-5 sm:p-6 space-y-4">
-                    <div class="flex items-center gap-3 pb-3 border-b border-stone-100">
+                <div id="settings-view-devices" class="hidden bg-white rounded-3xl border border-stone-200/80 shadow-soft p-5 sm:p-6 space-y-4 animate-fade-up">
+                    <div class="flex items-center gap-3 pb-3.5 border-b border-stone-100">
                         <button type="button" onclick="openSettingsSubView('main')" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 transition">
                             <i data-lucide="arrow-left" class="w-4 h-4"></i>
                         </button>
                         <div>
-                            <h2 class="text-base font-bold text-stone-900">Perangkat & Printer</h2>
+                            <h2 class="text-base font-display font-extrabold text-stone-900">Perangkat & Printer</h2>
                             <p class="text-xs text-stone-500">Pilih jenis perangkat keras yang akan diatur</p>
                         </div>
                     </div>
 
                     <div class="space-y-2.5">
-                        <button type="button" onclick="openSettingsSubView('printer')" class="w-full flex items-center justify-between p-4 rounded-2xl border border-stone-200 bg-stone-50/60 hover:bg-blue-50/40 hover:border-blue-300 transition text-left">
+                        <button type="button" onclick="openSettingsSubView('printer')" class="w-full flex items-center justify-between p-4 rounded-2xl border border-stone-200 bg-stone-50/60 hover:bg-maroon-50/40 hover:border-maroon-300 transition text-left">
                             <div class="flex items-center gap-3.5">
-                                <div class="bg-blue-600 text-white p-2.5 rounded-xl shadow-xs">
+                                <div class="bg-maroon-700 text-white p-2.5 rounded-2xl shadow-xs">
                                     <i data-lucide="bluetooth" class="w-5 h-5"></i>
                                 </div>
                                 <div>
-                                    <p class="text-sm font-extrabold text-stone-900">Pengaturan Printer</p>
-                                    <p class="text-xs text-stone-500 mt-0.5">Pindai Bluetooth / USB, Tes Printer & Auto Cut</p>
+                                    <p class="text-sm font-display font-extrabold text-stone-900">Pengaturan Printer Termal</p>
+                                    <p class="text-xs text-stone-500 mt-0.5">Kassen BTP299 • RawBT Android, Bluetooth & USB</p>
                                 </div>
                             </div>
                             <i data-lucide="chevron-right" class="w-5 h-5 text-stone-400"></i>
@@ -892,44 +1005,44 @@
                 </div>
 
                 <!-- Level 3: Pengaturan Printer -->
-                <div id="settings-view-printer" class="hidden space-y-4">
-                    <div class="bg-white rounded-2xl border border-stone-200 shadow-xs p-4 flex items-center justify-between">
+                <div id="settings-view-printer" class="hidden space-y-4 animate-fade-up">
+                    <div class="bg-white rounded-3xl border border-stone-200/80 shadow-soft p-4 flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <button type="button" onclick="openSettingsSubView('devices')" class="p-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 transition">
                                 <i data-lucide="arrow-left" class="w-4 h-4"></i>
                             </button>
                             <div>
-                                <h2 class="text-base font-extrabold text-stone-900">Pengaturan Printer</h2>
+                                <h2 class="text-base font-display font-extrabold text-stone-900">Pengaturan Printer</h2>
                                 <p class="text-xs text-stone-500">Kassen BTP299 / RPP02N • 58mm ESC/POS</p>
                             </div>
                         </div>
                         <span id="printer-header-badge" class="text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600">
-                            Terputus
+                            Siap Pakai
                         </span>
                     </div>
 
                     <!-- Kartu Printer Utama -->
-                    <div class="bg-white rounded-2xl border border-stone-200 shadow-xs p-5 space-y-4">
+                    <div class="bg-white rounded-3xl border border-stone-200/80 shadow-soft p-5 space-y-4">
                         <p class="text-[11px] font-extrabold text-stone-400 uppercase tracking-wider">Printer Utama</p>
 
                         <div class="flex items-center justify-between gap-3">
                             <div class="flex items-center gap-3.5">
-                                <div class="bg-stone-100 text-stone-700 p-3 rounded-2xl border border-stone-200">
+                                <div class="bg-maroon-50 text-maroon-700 p-3 rounded-2xl border border-maroon-100">
                                     <i data-lucide="printer" class="w-6 h-6"></i>
                                 </div>
                                 <div>
-                                    <h3 id="active-printer-name" class="text-base font-extrabold text-stone-900">Belum Ada Printer</h3>
-                                    <p id="active-printer-meta" class="text-xs text-stone-500 mt-0.5">Silakan pindai perangkat Bluetooth atau USB di bawah</p>
+                                    <h3 id="active-printer-name" class="text-base font-display font-extrabold text-stone-900">Kassen BTP299 (RawBT / USB)</h3>
+                                    <p id="active-printer-meta" class="text-xs text-stone-500 mt-0.5">Mendukung cetak via App RawBT Android & Driver USB PC</p>
                                 </div>
                             </div>
-                            <span id="active-printer-status-pill" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 shrink-0">
-                                <span class="w-2 h-2 rounded-full bg-red-500"></span>
-                                TERPUTUS
+                            <span id="active-printer-status-pill" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 shrink-0">
+                                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                                MODE BRIDGE
                             </span>
                         </div>
 
                         <div class="grid grid-cols-2 gap-3 pt-2 border-t border-stone-100">
-                            <button type="button" onclick="testPrintThermal()" class="py-2.5 px-3 rounded-xl border border-stone-300 bg-white hover:bg-stone-50 text-xs font-extrabold text-stone-800 flex items-center justify-center gap-2 transition">
+                            <button type="button" onclick="testPrintThermal()" class="py-2.5 px-3 rounded-xl border border-maroon-200 bg-maroon-50/50 hover:bg-maroon-100 text-xs font-extrabold text-maroon-900 flex items-center justify-center gap-2 transition">
                                 <i data-lucide="sparkles" class="w-4 h-4 text-maroon-700"></i>
                                 <span>Tes Printer</span>
                             </button>
@@ -941,16 +1054,16 @@
                     </div>
 
                     <!-- Pemindai Perangkat Bluetooth & USB -->
-                    <div class="bg-white rounded-2xl border border-stone-200 shadow-xs p-5 space-y-4">
+                    <div class="bg-white rounded-3xl border border-stone-200/80 shadow-soft p-5 space-y-4">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-stone-100">
                             <div>
-                                <p class="text-[11px] font-extrabold text-stone-400 uppercase tracking-wider">Perangkat Lain / Pemindai</p>
-                                <p class="text-xs text-stone-500 mt-0.5">Pindai langsung Bluetooth atau kabel USB printer termal</p>
+                                <p class="text-[11px] font-extrabold text-stone-400 uppercase tracking-wider">Metode Koneksi Printer</p>
+                                <p class="text-xs text-stone-500 mt-0.5">Pilih profil printer atau pindai port langsung</p>
                             </div>
                             <div class="flex items-center gap-2">
                                 <button type="button" onclick="scanBluetoothPrinters()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition">
                                     <i data-lucide="bluetooth" class="w-3.5 h-3.5"></i>
-                                    <span>Pindai Bluetooth</span>
+                                    <span>Pindai BLE</span>
                                 </button>
                                 <button type="button" onclick="scanUsbPrinters()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-extrabold bg-stone-800 hover:bg-stone-900 text-white shadow-xs transition">
                                     <i data-lucide="usb" class="w-3.5 h-3.5"></i>
@@ -962,25 +1075,25 @@
                         <div id="scanned-printers-list" class="divide-y divide-stone-100"></div>
 
                         <div class="pt-3 border-t border-stone-100">
-                            <p class="text-[11px] font-bold text-stone-500 mb-2">Tambah Perangkat Printer Manual:</p>
+                            <p class="text-[11px] font-bold text-stone-500 mb-2">Tambah Profil Printer Manual:</p>
                             <div class="flex gap-2">
                                 <input type="text" id="manual-printer-name" placeholder="Nama Printer (misal: Kassen BTP299)" class="flex-1 px-3 py-2 rounded-xl border border-stone-300 text-xs font-semibold outline-none focus:ring-2 focus:ring-maroon-600">
                                 <select id="manual-printer-type" class="px-2.5 py-2 rounded-xl border border-stone-300 bg-stone-50 text-xs font-bold text-stone-700 outline-none">
-                                    <option value="Bluetooth">Bluetooth</option>
-                                    <option value="USB">USB</option>
+                                    <option value="Bluetooth">Bluetooth (RawBT)</option>
+                                    <option value="USB">USB / Driver PC</option>
                                 </select>
-                                <button type="button" onclick="saveManualPrinterDevice()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold transition">
-                                    Hubungkan
+                                <button type="button" onclick="saveManualPrinterDevice()" class="px-3.5 py-2 rounded-xl bg-maroon-700 hover:bg-maroon-800 text-white text-xs font-extrabold transition">
+                                    Simpan
                                 </button>
                             </div>
                         </div>
                     </div>
 
                     <!-- Opsi Potong Kertas Otomatis -->
-                    <div class="bg-white rounded-2xl border border-stone-200 shadow-xs p-5 flex items-center justify-between gap-4">
+                    <div class="bg-white rounded-3xl border border-stone-200/80 shadow-soft p-5 flex items-center justify-between gap-4">
                         <div>
-                            <h4 class="text-sm font-extrabold text-stone-900">Potong Kertas Otomatis</h4>
-                            <p class="text-xs text-stone-500 mt-0.5">Khusus untuk Printer Auto Cut (perintah ESC/POS Cut).</p>
+                            <h4 class="text-sm font-display font-extrabold text-stone-900">Potong Kertas Otomatis</h4>
+                            <p class="text-xs text-stone-500 mt-0.5">Mengirim perintah ESC/POS Auto Cut di akhir struk.</p>
                         </div>
                         <label class="relative inline-flex items-center cursor-pointer shrink-0">
                             <input type="checkbox" id="printer-autocut-toggle" onchange="togglePrinterAutoCut(this.checked)" class="sr-only peer">
@@ -988,9 +1101,9 @@
                         </label>
                     </div>
 
-                    <button type="button" id="disconnect-printer-btn" onclick="disconnectActivePrinter()" class="w-full py-3.5 px-4 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-extrabold text-xs uppercase tracking-wider shadow-md flex items-center justify-center gap-2 transition">
+                    <button type="button" id="disconnect-printer-btn" onclick="disconnectActivePrinter()" class="w-full py-3.5 px-4 rounded-2xl bg-red-600 hover:bg-red-700 text-white font-display font-extrabold text-xs uppercase tracking-wider shadow-md flex items-center justify-center gap-2 transition">
                         <i data-lucide="unlink" class="w-4 h-4"></i>
-                        <span>Putuskan Koneksi Printer</span>
+                        <span>Putuskan Koneksi Aktif</span>
                     </button>
                 </div>
             </div>
@@ -999,10 +1112,13 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-stone-200 py-4 mt-8">
+    <footer class="bg-white/80 backdrop-blur-xs border-t border-stone-200/80 py-4 mt-8">
         <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
-            <p class="font-semibold text-stone-700">DIMSUM NARAWI REMBANG — Mitra Rembang Kota & Cabang Lasem</p>
-            <p>Database terintegrasi real-time - Develop. emnabil</p>
+            <p class="font-semibold text-stone-700 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-maroon-700"></span>
+                NARAWI REMBANG — Dimsung Narawi Rembang &amp; Lasem
+            </p>
+            <p>Database terintegrasi real-time dengan Google Sheets.</p>
         </div>
     </footer>
 
@@ -1010,8 +1126,6 @@
     <script>
         // =====================================================================
         // KONFIGURASI URL API GOOGLE APPS SCRIPT (UNTUK HOSTING DI VERCEL)
-        // Tempelkan URL Web App Google Apps Script Anda di bawah ini, atau
-        // isi langsung lewat menu Pengaturan di dalam aplikasi.
         // =====================================================================
         const DEFAULT_GAS_API_URL = '';
         const GAS_URL_STORAGE_KEY = 'dimsum_narawi_gas_api_url_v1';
@@ -1051,13 +1165,13 @@
 
             if (isInsideGas) {
                 badgeEl.textContent = 'Terhubung Langsung (GAS)';
-                badgeEl.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                badgeEl.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
             } else if (currentUrl) {
                 badgeEl.textContent = 'Terhubung via API Vercel';
-                badgeEl.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+                badgeEl.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
             } else {
                 badgeEl.textContent = 'Belum Diatur';
-                badgeEl.className = 'text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+                badgeEl.className = 'text-[10px] font-extrabold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
             }
         }
 
@@ -1089,15 +1203,14 @@
         let reportCustomDate = '';
         let currentReceiptTx = null;
 
-        // --- STATE PENGATURAN PERANGKAT & PRINTER ---
-        const PRINTER_STORAGE_KEY = 'dimsum_narawi_printer_cfg_v1';
+        // --- STATE PENGATURAN PERANGKAT & PRINTER (DIPERBAIKI UNTUK VERCEL HTTPS) ---
+        const PRINTER_STORAGE_KEY = 'dimsum_narawi_printer_cfg_v2';
         let printerConfig = {
-            connected: false,
-            activeDevice: null,
+            selectedDeviceId: 'dev_kassen_bt',
             autoCut: false,
             devices: [
-                { id: 'dev_kassen_bt', name: 'Kassen BTP299 (Bluetooth)', type: 'Bluetooth', address: 'ESC/POS • 58mm', mode: 'bridge' },
-                { id: 'dev_kassen_usb', name: 'Kassen BTP299 (USB)', type: 'USB', address: 'USB Serial • 58mm', mode: 'bridge' }
+                { id: 'dev_kassen_bt', name: 'Kassen BTP299 (Bluetooth RawBT)', type: 'Bluetooth', address: 'Android RawBT / ESC-POS 58mm', mode: 'rawbt' },
+                { id: 'dev_kassen_usb', name: 'Kassen BTP299 (USB / Driver PC)', type: 'USB', address: 'Driver Browser 58mm', mode: 'driver' }
             ]
         };
         let activeBleCharacteristic = null;
@@ -1119,6 +1232,14 @@
             } catch (e) {}
         }
 
+        function hasLiveDirectConnection() {
+            return Boolean(activeBleCharacteristic || (activeUsbPort && activeUsbPort.writable));
+        }
+
+        function getSelectedPrinterDevice() {
+            return printerConfig.devices.find(d => d.id === printerConfig.selectedDeviceId) || printerConfig.devices[0];
+        }
+
         function openSettingsSubView(viewName) {
             document.getElementById('settings-view-main').classList.add('hidden');
             document.getElementById('settings-view-devices').classList.add('hidden');
@@ -1132,21 +1253,21 @@
         }
 
         function renderPrinterSettingsUI() {
-            const dev = printerConfig.activeDevice;
-            const isConn = Boolean(printerConfig.connected && dev);
+            const dev = getSelectedPrinterDevice();
+            const isDirectLive = hasLiveDirectConnection();
 
             const mainSub = document.getElementById('settings-main-printer-subtitle');
             if (mainSub) {
-                mainSub.textContent = isConn
-                    ? `Terhubung: ${dev.name} (${dev.type})`
-                    : 'Belum ada printer terhubung';
+                mainSub.textContent = dev
+                    ? `Profil Aktif: ${dev.name}`
+                    : 'Kassen BTP299 • 58mm ESC/POS';
             }
 
             const receiptSub = document.getElementById('receipt-printer-subtitle');
             if (receiptSub) {
-                receiptSub.textContent = isConn
-                    ? `Printer Aktif: ${dev.name} (${dev.type})`
-                    : 'Kassen BTP299 • Bluetooth & USB';
+                receiptSub.textContent = isDirectLive
+                    ? `Terhubung Langsung: ${dev.name}`
+                    : `Profil: ${dev ? dev.name : 'Kassen BTP299'} • 58mm`;
             }
 
             const headerBadge = document.getElementById('printer-header-badge');
@@ -1157,29 +1278,27 @@
             const discBtn = document.getElementById('disconnect-printer-btn');
 
             if (autoCutEl) autoCutEl.checked = Boolean(printerConfig.autoCut);
+            if (nameEl && dev) nameEl.textContent = dev.name;
+            if (metaEl && dev) metaEl.textContent = `${dev.type} • ${dev.address || '58mm ESC/POS'}`;
 
-            if (isConn) {
+            if (isDirectLive) {
                 if (headerBadge) {
-                    headerBadge.textContent = 'Terhubung';
+                    headerBadge.textContent = 'Terhubung Langsung';
                     headerBadge.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800';
                 }
-                if (nameEl) nameEl.textContent = dev.name;
-                if (metaEl) metaEl.textContent = `${dev.type} • ${dev.address || '58mm ESC/POS'}`;
                 if (pillEl) {
                     pillEl.className = 'inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 shrink-0';
-                    pillEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500"></span> TERHUBUNG`;
+                    pillEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> TERHUBUNG`;
                 }
                 if (discBtn) discBtn.classList.remove('hidden');
             } else {
                 if (headerBadge) {
-                    headerBadge.textContent = 'Terputus';
-                    headerBadge.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-stone-100 text-stone-600';
+                    headerBadge.textContent = 'Mode Bridge / Driver';
+                    headerBadge.className = 'text-[11px] font-extrabold px-2.5 py-1 rounded-full bg-amber-100 text-amber-800';
                 }
-                if (nameEl) nameEl.textContent = 'Belum Ada Printer';
-                if (metaEl) metaEl.textContent = 'Pindai perangkat Bluetooth / USB atau pilih perangkat di bawah';
                 if (pillEl) {
-                    pillEl.className = 'inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1 rounded-full bg-red-50 text-red-700 border border-red-200 shrink-0';
-                    pillEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500"></span> TERPUTUS`;
+                    pillEl.className = 'inline-flex items-center gap-1.5 text-[11px] font-extrabold px-3 py-1 rounded-full bg-amber-50 text-amber-800 border border-amber-200 shrink-0';
+                    pillEl.innerHTML = `<span class="w-2 h-2 rounded-full bg-amber-500"></span> SIAP CETAK`;
                 }
                 if (discBtn) discBtn.classList.add('hidden');
             }
@@ -1188,18 +1307,18 @@
             if (!listEl) return;
 
             listEl.innerHTML = printerConfig.devices.map(d => {
-                const isSelected = isConn && dev.id === d.id;
+                const isSelected = dev && dev.id === d.id;
                 const iconName = d.type === 'USB' ? 'usb' : 'bluetooth';
                 return `
-                    <div onclick="selectPrinterDevice('${d.id}')" class="cursor-pointer py-3.5 px-2 flex items-center justify-between hover:bg-stone-50 rounded-xl transition">
+                    <div onclick="selectPrinterDevice('${d.id}')" class="cursor-pointer py-3.5 px-2.5 flex items-center justify-between hover:bg-maroon-50/40 rounded-2xl transition">
                         <div class="flex items-center gap-3">
-                            <div class="w-9 h-9 rounded-full ${isSelected ? 'bg-emerald-100 text-emerald-700' : 'bg-blue-50 text-blue-600'} flex items-center justify-center shrink-0">
+                            <div class="w-9 h-9 rounded-xl ${isSelected ? 'bg-maroon-700 text-white' : 'bg-stone-100 text-stone-600'} flex items-center justify-center shrink-0">
                                 <i data-lucide="${iconName}" class="w-4 h-4"></i>
                             </div>
                             <div>
                                 <div class="flex items-center gap-2">
                                     <span class="text-sm font-extrabold text-stone-900">${d.name}</span>
-                                    ${isSelected ? `<span class="text-[10px] font-extrabold bg-emerald-700 text-white px-2 py-0.5 rounded-full">Aktif</span>` : ''}
+                                    ${isSelected ? `<span class="text-[10px] font-extrabold bg-maroon-700 text-white px-2 py-0.5 rounded-full">Dipilih</span>` : ''}
                                 </div>
                                 <p class="text-xs text-stone-400 mt-0.5">${d.type} • ${d.address || 'ESC/POS 58mm'}</p>
                             </div>
@@ -1218,12 +1337,11 @@
         function selectPrinterDevice(deviceId) {
             const found = printerConfig.devices.find(d => d.id === deviceId);
             if (!found) return;
-            printerConfig.activeDevice = { ...found };
-            printerConfig.connected = true;
+            printerConfig.selectedDeviceId = found.id;
             savePrinterConfig();
             renderPrinterSettingsUI();
             lucide.createIcons();
-            showToast(`Printer "${found.name}" dipilih sebagai Printer Utama.`, 'success');
+            showToast(`Profil printer "${found.name}" dipilih.`, 'success');
         }
 
         function saveManualPrinterDevice() {
@@ -1242,22 +1360,21 @@
                 name,
                 type,
                 address: `${type} • 58mm ESC/POS`,
-                mode: 'bridge'
+                mode: type === 'USB' ? 'driver' : 'rawbt'
             };
 
             printerConfig.devices.unshift(newDev);
-            printerConfig.activeDevice = { ...newDev };
-            printerConfig.connected = true;
+            printerConfig.selectedDeviceId = newDev.id;
             savePrinterConfig();
             nameInput.value = '';
             renderPrinterSettingsUI();
             lucide.createIcons();
-            showToast(`Printer "${name}" (${type}) berhasil dihubungkan!`, 'success');
+            showToast(`Profil printer "${name}" berhasil disimpan!`, 'success');
         }
 
         async function scanBluetoothPrinters() {
             if (!navigator.bluetooth) {
-                showToast('Browser ini tidak mendukung Web Bluetooth langsung (Safari iOS/iPadOS). Gunakan Chrome di Android/PC.', 'error');
+                showToast('Browser tidak mendukung BLE langsung. Gunakan tombol "Via App RawBT" untuk Bluetooth Classic Kassen BTP299.', 'info');
                 return;
             }
             try {
@@ -1283,31 +1400,34 @@
                     if (activeBleCharacteristic) break;
                 }
 
+                if (!activeBleCharacteristic) {
+                    throw new Error('Printer memakai Bluetooth Classic (SPP). Gunakan cetak via RawBT.');
+                }
+
                 const newDev = {
                     id: 'ble_' + (device.id || Date.now()),
-                    name: device.name || 'Kassen BTP299 Bluetooth',
+                    name: device.name || 'Kassen BTP299 BLE',
                     type: 'Bluetooth',
-                    address: 'BLE ESC/POS • 58mm',
+                    address: 'BLE Langsung • 58mm',
                     mode: 'web-bt'
                 };
 
                 printerConfig.devices = printerConfig.devices.filter(d => d.id !== newDev.id);
                 printerConfig.devices.unshift(newDev);
-                printerConfig.activeDevice = { ...newDev };
-                printerConfig.connected = true;
+                printerConfig.selectedDeviceId = newDev.id;
                 savePrinterConfig();
                 renderPrinterSettingsUI();
                 lucide.createIcons();
-                showToast(`Berhasil terhubung langsung ke Bluetooth "${newDev.name}"!`, 'success');
+                showToast(`Terhubung langsung ke BLE "${newDev.name}"!`, 'success');
             } catch (err) {
                 if (err && err.name === 'NotFoundError') return;
-                showToast('Gagal menghubungkan Bluetooth: ' + (err.message || err), 'error');
+                showToast(err.message || 'Gunakan jalur cetak RawBT untuk Bluetooth Classic.', 'info');
             }
         }
 
         async function scanUsbPrinters() {
             if (!navigator.serial) {
-                showToast('USB Serial langsung hanya didukung di Google Chrome / Edge pada Laptop/PC.', 'info');
+                showToast('Port USB Serial hanya tersedia di Chrome/Edge Desktop. Gunakan tombol "Driver USB / PC".', 'info');
                 return;
             }
             try {
@@ -1317,18 +1437,17 @@
 
                 const newDev = {
                     id: 'usb_' + Date.now(),
-                    name: 'Kassen BTP299 (USB)',
+                    name: 'Kassen BTP299 (USB Serial)',
                     type: 'USB',
                     address: 'USB Serial 9600bps',
                     mode: 'web-usb'
                 };
                 printerConfig.devices.unshift(newDev);
-                printerConfig.activeDevice = { ...newDev };
-                printerConfig.connected = true;
+                printerConfig.selectedDeviceId = newDev.id;
                 savePrinterConfig();
                 renderPrinterSettingsUI();
                 lucide.createIcons();
-                showToast('Printer USB berhasil dipindai & terhubung langsung!', 'success');
+                showToast('Printer USB berhasil terhubung langsung!', 'success');
             } catch (err) {
                 if (err && err.name === 'NotFoundError') return;
                 showToast('Gagal membuka port USB: ' + (err.message || err), 'error');
@@ -1342,25 +1461,24 @@
         }
 
         function disconnectActivePrinter() {
-            printerConfig.connected = false;
-            printerConfig.activeDevice = null;
             activeBleCharacteristic = null;
             if (activeUsbPort) {
                 try { activeUsbPort.close(); } catch (e) {}
                 activeUsbPort = null;
             }
-            savePrinterConfig();
             renderPrinterSettingsUI();
             lucide.createIcons();
-            showToast('Koneksi printer diputuskan.', 'info');
+            showToast('Koneksi sesi langsung diputuskan.', 'info');
         }
 
+        // --- ENGINE ESC/POS & MULTI-TRANSPORT THERMAL PRINTING (VERCEL READY) ---
         function buildEscPosBytesFromText(plainText) {
             const encoder = new TextEncoder();
             const initCmd = [0x1B, 0x40]; // ESC @ Initialize
+            const alignLeft = [0x1B, 0x61, 0x00]; // ESC a 0
             const textBytes = Array.from(encoder.encode(plainText));
-            const cutCmd = printerConfig.autoCut ? [0x1D, 0x56, 0x42, 0x00] : [0x0A, 0x0A];
-            return new Uint8Array([...initCmd, ...textBytes, ...cutCmd]);
+            const cutCmd = printerConfig.autoCut ? [0x1D, 0x56, 0x42, 0x00] : [0x0A, 0x0A, 0x0A];
+            return new Uint8Array([...initCmd, ...alignLeft, ...textBytes, ...cutCmd]);
         }
 
         async function sendRawBytesToConnectedPrinter(bytes) {
@@ -1385,11 +1503,89 @@
             return false;
         }
 
+        function sendToRawBtWebSocket(base64Payload) {
+            return new Promise((resolve) => {
+                let resolved = false;
+                try {
+                    const ws = new WebSocket('ws://localhost:40213/');
+                    const timer = setTimeout(() => {
+                        if (!resolved) {
+                            resolved = true;
+                            try { ws.close(); } catch (e) {}
+                            resolve(false);
+                        }
+                    }, 900);
+
+                    ws.onopen = () => {
+                        ws.send(base64Payload);
+                        setTimeout(() => {
+                            if (!resolved) {
+                                resolved = true;
+                                clearTimeout(timer);
+                                try { ws.close(); } catch (e) {}
+                                resolve(true);
+                            }
+                        }, 250);
+                    };
+
+                    ws.onerror = () => {
+                        if (!resolved) {
+                            resolved = true;
+                            clearTimeout(timer);
+                            resolve(false);
+                        }
+                    };
+                } catch (e) {
+                    resolve(false);
+                }
+            });
+        }
+
+        function dispatchRawBtAndroidIntent(base64Payload) {
+            const isAndroid = /Android/i.test(navigator.userAgent || '');
+            if (isAndroid) {
+                // Format Android Intent URL agar tidak diblokir Chrome pada domain HTTPS Vercel
+                const intentUrl = `intent:base64,${base64Payload}#Intent;scheme=rawbt;package=ru.a402d.rawbtprinter;end;`;
+                window.location.href = intentUrl;
+                return true;
+            }
+            const link = document.createElement('a');
+            link.href = 'rawbt:base64,' + base64Payload;
+            link.target = '_top';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            return true;
+        }
+
+        async function printViaRawBT() {
+            if (!currentReceiptTx) return;
+            const text = buildPlainReceipt58mm(currentReceiptTx);
+            const escBytes = buildEscPosBytesFromText(text);
+            let binary = '';
+            for (let i = 0; i < escBytes.length; i++) {
+                binary += String.fromCharCode(escBytes[i]);
+            }
+            const base64 = btoa(binary);
+
+            // Jalur 1: Coba WebSocket Lokal RawBT (Cetak instan di latar belakang tanpa pindah layar)
+            const sentViaWs = await sendToRawBtWebSocket(base64);
+            if (sentViaWs) {
+                showToast('Struk berhasil dikirim ke RawBT & dicetak!', 'success');
+                return;
+            }
+
+            // Jalur 2: Buka Aplikasi RawBT via Android Intent URI (Kompatibel HTTPS Vercel)
+            dispatchRawBtAndroidIntent(base64);
+            showToast('Membuka aplikasi RawBT untuk mencetak struk...', 'info');
+        }
+
         async function printReceiptSmart() {
             if (!currentReceiptTx) return;
             const plainText = buildPlainReceipt58mm(currentReceiptTx);
             const escBytes = buildEscPosBytesFromText(plainText);
 
+            // 1. Jika ada sesi BLE / USB Serial langsung yang aktif
             try {
                 const sentDirect = await sendRawBytesToConnectedPrinter(escBytes);
                 if (sentDirect) {
@@ -1397,10 +1593,63 @@
                     return;
                 }
             } catch (e) {
-                showToast('Koneksi langsung terputus, mengalihkan ke RawBT...', 'info');
+                activeBleCharacteristic = null;
+                activeUsbPort = null;
             }
 
-            printViaRawBT();
+            // 2. Deteksi perangkat: Mobile Android -> RawBT, Desktop/USB Profile -> Iframe Driver Print
+            const selectedDev = getSelectedPrinterDevice();
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+
+            if (isMobile || (selectedDev && selectedDev.type === 'Bluetooth')) {
+                await printViaRawBT();
+            } else {
+                triggerThermalPrint();
+            }
+        }
+
+        function triggerThermalPrint() {
+            if (!currentReceiptTx) return;
+            const receiptHtml = generateThermalReceiptHtml(currentReceiptTx);
+            const iframe = document.getElementById('thermal-print-iframe');
+
+            // Gunakan Hidden Iframe agar bebas dari Pop-up Blocker Vercel & tepat 58mm
+            if (iframe && iframe.contentWindow) {
+                const doc = iframe.contentWindow.document;
+                doc.open();
+                doc.write(`
+                    <!DOCTYPE html>
+                    <html>
+                    <head>
+                        <title>Struk NARAWI REMBANG</title>
+                        <style>
+                            @page { size: 58mm auto; margin: 0; }
+                            * { box-sizing: border-box; }
+                            body {
+                                width: 58mm;
+                                max-width: 58mm;
+                                margin: 0;
+                                padding: 2.5mm 2mm;
+                                font-family: 'Courier New', Courier, monospace;
+                                font-size: 11px;
+                                line-height: 1.35;
+                                color: #000000;
+                                background: #ffffff;
+                            }
+                        </style>
+                    </head>
+                    <body>${receiptHtml}</body>
+                    </html>
+                `);
+                doc.close();
+                setTimeout(() => {
+                    iframe.contentWindow.focus();
+                    iframe.contentWindow.print();
+                }, 150);
+            } else {
+                document.getElementById('thermal-print-area').innerHTML = receiptHtml;
+                window.print();
+            }
         }
 
         async function testPrintThermal() {
@@ -1415,26 +1664,8 @@
                 note: 'Printer Siap Digunakan',
                 payment: { label: 'Tes Printer', cash: 0, qris: 0, transfer: 0, cashReceived: 0, change: 0 }
             };
-
-            const plainText = buildPlainReceipt58mm(sampleTx);
-            const escBytes = buildEscPosBytesFromText(plainText);
-
-            try {
-                const sentDirect = await sendRawBytesToConnectedPrinter(escBytes);
-                if (sentDirect) {
-                    showToast('Tes cetak berhasil dikirim langsung ke printer!', 'success');
-                    return;
-                }
-            } catch (e) {}
-
-            const base64 = btoa(unescape(encodeURIComponent(plainText)));
-            const link = document.createElement('a');
-            link.href = 'rawbt:base64,' + base64;
-            link.target = '_top';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-            showToast('Mengirim tes cetak ke Kassen BTP299...', 'info');
+            currentReceiptTx = sampleTx;
+            await printReceiptSmart();
         }
 
         async function testOpenCashDrawer() {
@@ -1446,10 +1677,10 @@
                     return;
                 }
             } catch (e) {}
-            showToast('Perintah tes laci uang dikirim (membutuhkan koneksi kabel RJ11 ke printer).', 'info');
+            showToast('Perintah tes laci uang membutuhkan koneksi kabel RJ11 ke printer.', 'info');
         }
 
-        // --- KOMUNIKASI KE GOOGLE SHEETS (MENDUKUNG GAS LANGSUNG & API VERCEL) ---
+        // --- KOMUNIKASI KE GOOGLE SHEETS ---
         function setSyncLoading(isLoading, message = 'Menyinkronkan ke Google Sheets...') {
             const overlay = document.getElementById('sync-overlay');
             const textEl = document.getElementById('sync-overlay-text');
@@ -1465,7 +1696,6 @@
 
         function runGAS(functionName, payload = null, loadingMessage = 'Menyinkronkan ke Google Sheets...') {
             return new Promise((resolve, reject) => {
-                // Mode 1: Berjalan langsung di dalam Google Apps Script
                 if (typeof google !== 'undefined' && google.script && google.script.run) {
                     setSyncLoading(true, loadingMessage);
                     const runner = google.script.run
@@ -1492,10 +1722,9 @@
                     return;
                 }
 
-                // Mode 2: Berjalan di Vercel -> Hubungkan ke Google Sheets via REST API URL
                 const apiUrl = getGasApiUrl();
                 if (!apiUrl) {
-                    showToast('URL Google Sheets belum diisi. Masuk ke tab Pengaturan untuk menempelkan URL Web App Google Apps Script Anda.', 'info');
+                    showToast('URL Google Sheets belum diisi. Buka tab Pengaturan untuk menempelkan URL Web App Google Apps Script.', 'info');
                     reject(new Error('GAS API URL not configured'));
                     return;
                 }
@@ -1503,13 +1732,8 @@
                 setSyncLoading(true, loadingMessage);
                 fetch(apiUrl, {
                     method: 'POST',
-                    headers: {
-                        'Content-Type': 'text/plain;charset=utf-8'
-                    },
-                    body: JSON.stringify({
-                        action: functionName,
-                        payload: payload
-                    })
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({ action: functionName, payload: payload })
                 })
                 .then(res => res.json())
                 .then(json => {
@@ -1539,7 +1763,7 @@
                 .catch(() => {});
         }
 
-        // --- HELPER FORMATTER ---
+        // --- HELPER FORMATTER & CUSTOM FOOD ICONS ---
         function formatNumber(num) {
             return new Intl.NumberFormat('id-ID').format(Math.round(num || 0));
         }
@@ -1574,22 +1798,35 @@
                    d.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
         }
 
+        function getCategoryCustomSvg(categoryId) {
+            if (categoryId === 'ALL_JENIS') {
+                return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>`;
+            }
+            if (categoryId === 'jns_goreng') {
+                return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>`;
+            }
+            if (categoryId === 'jns_pangsit') {
+                return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 13c0-4.5 3.6-8 8-8s8 3.5 8 8c0 2.8-2.2 5-5 5H9c-2.8 0-5-2.2-5-5Z"/><path d="M7 13h10"/></svg>`;
+            }
+            return `<svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16a1 1 0 0 1 1 1v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-2a1 1 0 0 1 1-1Z"/><path d="M8 8c0-1 1-1.5 1-2.5M12 8c0-1 1-1.5 1-2.5M16 8c0-1 1-1.5 1-2.5"/></svg>`;
+        }
+
         // --- UI NOTIFIKASI & MODAL ---
         function showToast(message, type = 'success') {
             const container = document.getElementById('toast-container');
             const toast = document.createElement('div');
             const styles = {
-                success: 'bg-emerald-800 text-white border-emerald-600',
-                error: 'bg-red-800 text-white border-red-600',
-                info: 'bg-stone-900 text-white border-stone-700'
+                success: 'bg-emerald-900/95 text-white border-emerald-500/50',
+                error: 'bg-maroon-900/95 text-white border-red-400/50',
+                info: 'bg-stone-900/95 text-white border-stone-600/50'
             };
             const icons = {
-                success: 'check-circle',
+                success: 'check-circle-2',
                 error: 'alert-circle',
                 info: 'info'
             };
 
-            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-xl border ${styles[type] || styles.info} transform transition-all duration-300 translate-y-0 opacity-100`;
+            toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3.5 rounded-2xl shadow-soft-lg border backdrop-blur-md ${styles[type] || styles.info} animate-fade-up`;
             toast.innerHTML = `
                 <i data-lucide="${icons[type] || 'info'}" class="w-5 h-5 shrink-0"></i>
                 <span class="text-xs sm:text-sm font-medium leading-snug">${message}</span>
@@ -1599,7 +1836,9 @@
             lucide.createIcons();
 
             setTimeout(() => {
-                toast.classList.add('opacity-0', '-translate-y-2');
+                toast.style.transition = 'opacity 0.3s ease, transform 0.3s ease';
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(-8px)';
                 setTimeout(() => toast.remove(), 300);
             }, 3400);
         }
@@ -1635,17 +1874,19 @@
             });
 
             document.querySelectorAll('.tab-btn').forEach(btn => {
-                btn.classList.remove('border-gold-400', 'text-gold-400');
-                btn.classList.add('border-transparent', 'text-maroon-100');
+                btn.classList.remove('border-gold-400', 'text-gold-400', 'font-bold');
+                btn.classList.add('border-transparent', 'text-maroon-100/80', 'font-semibold');
             });
 
             const targetTab = document.getElementById(`tab-${tabName}`);
-            if (targetTab) targetTab.classList.remove('hidden');
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+            }
 
             const activeBtn = document.getElementById(`tab-btn-${tabName}`);
             if (activeBtn) {
-                activeBtn.classList.remove('border-transparent', 'text-maroon-100');
-                activeBtn.classList.add('border-gold-400', 'text-gold-400');
+                activeBtn.classList.remove('border-transparent', 'text-maroon-100/80', 'font-semibold');
+                activeBtn.classList.add('border-gold-400', 'text-gold-400', 'font-bold');
             }
 
             if (tabName === 'laporan') {
@@ -1728,7 +1969,7 @@
                     return `
                         <div class="flex items-center justify-between">
                             <span class="font-semibold text-stone-700 truncate pr-2">${c.name}</span>
-                            <span class="font-extrabold px-2 py-0.5 rounded-md ${badgeClass}">${formatNumber(st)} pcs</span>
+                            <span class="font-extrabold px-2 py-0.5 rounded-lg ${badgeClass}">${formatNumber(st)} pcs</span>
                         </div>
                     `;
                 }).join('');
@@ -1816,15 +2057,15 @@
                 const isActive = tab.id === activeCustomerTabId;
                 const itemCount = tab.items.length;
                 return `
-                    <div onclick="switchCustomerTab('${tab.id}')" class="cursor-pointer select-none inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition whitespace-nowrap border ${
+                    <div onclick="switchCustomerTab('${tab.id}')" class="cursor-pointer select-none inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold transition-all whitespace-nowrap border ${
                         isActive
-                            ? 'bg-maroon-700 text-white border-maroon-700 shadow-xs'
-                            : 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200/70'
+                            ? 'bg-maroon-700 text-white border-maroon-700 shadow-sm'
+                            : 'bg-stone-100/80 text-stone-700 border-stone-200 hover:bg-maroon-50/60'
                     }">
                         <i data-lucide="user" class="w-3.5 h-3.5 ${isActive ? 'text-gold-400' : 'text-stone-500'}"></i>
                         <span>${tab.label}</span>
-                        ${itemCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold ${isActive ? 'bg-gold-400 text-maroon-950' : 'bg-maroon-700 text-white'}">${itemCount}</span>` : ''}
-                        <button type="button" onclick="closeCustomerTab(event, '${tab.id}')" title="Tutup Tab" class="ml-0.5 p-0.5 rounded-md ${isActive ? 'hover:bg-maroon-800 text-maroon-200' : 'hover:bg-stone-300 text-stone-400'}">
+                        ${itemCount > 0 ? `<span class="px-1.5 py-0.2 rounded-full text-[10px] font-extrabold animate-pop ${isActive ? 'bg-gold-400 text-maroon-950' : 'bg-maroon-700 text-white'}">${itemCount}</span>` : ''}
+                        <button type="button" onclick="closeCustomerTab(event, '${tab.id}')" title="Tutup Tab" class="ml-0.5 p-0.5 rounded-lg ${isActive ? 'hover:bg-maroon-800 text-maroon-200' : 'hover:bg-stone-300 text-stone-400'}">
                             <i data-lucide="x" class="w-3 h-3"></i>
                         </button>
                     </div>
@@ -1842,10 +2083,10 @@
             const globalStock = appState.categories.reduce((s, c) => s + Number(c.stock || 0), 0);
 
             let html = `
-                <button type="button" onclick="setPosCategoryFilter('ALL')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                <button type="button" onclick="setPosCategoryFilter('ALL')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${
                     activePosCategoryFilter === 'ALL'
-                        ? 'bg-stone-900 text-white border-stone-900'
-                        : 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200'
+                        ? 'bg-maroon-900 text-white border-maroon-900 shadow-xs'
+                        : 'bg-stone-100/80 text-stone-700 border-stone-200 hover:bg-stone-200/70'
                 }">
                     Semua (${formatNumber(globalStock)} pcs)
                 </button>
@@ -1854,10 +2095,10 @@
             html += appState.categories.map(c => {
                 const isSelected = activePosCategoryFilter === c.id;
                 return `
-                    <button type="button" onclick="setPosCategoryFilter('${c.id}')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                    <button type="button" onclick="setPosCategoryFilter('${c.id}')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${
                         isSelected
                             ? 'bg-maroon-700 text-white border-maroon-700 shadow-xs'
-                            : 'bg-white text-stone-700 border-stone-300 hover:border-maroon-500'
+                            : 'bg-white text-stone-700 border-stone-200 hover:border-maroon-400'
                     }">
                         ${c.name} <span class="${isSelected ? 'text-gold-300' : 'text-maroon-700'}">(${formatNumber(c.stock)})</span>
                     </button>
@@ -1868,10 +2109,10 @@
             if (hasAllJenisVariants) {
                 const isMixSelected = activePosCategoryFilter === 'ALL_JENIS';
                 html += `
-                    <button type="button" onclick="setPosCategoryFilter('ALL_JENIS')" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${
+                    <button type="button" onclick="setPosCategoryFilter('ALL_JENIS')" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition-all ${
                         isMixSelected
                             ? 'bg-amber-600 text-white border-amber-600 shadow-xs'
-                            : 'bg-amber-50 text-amber-900 border-amber-300 hover:bg-amber-100'
+                            : 'bg-amber-50 text-amber-900 border-amber-200 hover:bg-amber-100'
                     }">
                         ★ All Jenis / Mix Platter
                     </button>
@@ -1915,7 +2156,7 @@
             });
 
             if (filteredVariants.length === 0) {
-                container.innerHTML = `<p class="col-span-2 py-6 text-center text-xs text-stone-400">Tidak ada varian yang cocok dengan filter atau pencarian.</p>`;
+                container.innerHTML = `<p class="col-span-2 py-8 text-center text-xs text-stone-400">Tidak ada menu yang cocok dengan filter atau pencarian.</p>`;
                 return;
             }
 
@@ -1926,54 +2167,55 @@
                 const isOutOfStock = maxAddable <= 0 && qtyInCart === 0;
 
                 const catBadgeColor = v.categoryId === 'ALL_JENIS'
-                    ? 'bg-purple-100 text-purple-900 border-purple-200'
+                    ? 'bg-purple-50 text-purple-900 border-purple-200'
                     : v.categoryId === 'jns_goreng'
-                        ? 'bg-amber-100 text-amber-900 border-amber-200'
+                        ? 'bg-amber-50 text-amber-900 border-amber-200'
                         : v.categoryId === 'jns_pangsit'
-                            ? 'bg-blue-50 text-blue-800 border-blue-200'
+                            ? 'bg-sky-50 text-sky-900 border-sky-200'
                             : 'bg-maroon-50 text-maroon-800 border-maroon-200';
 
                 return `
-                    <button type="button" onclick="tapVariantCard('${v.id}')" ${maxAddable <= 0 ? 'disabled' : ''} class="text-left p-3.5 rounded-2xl border-2 transition-all relative flex flex-col justify-between gap-2.5 ${
+                    <button type="button" onclick="tapVariantCard('${v.id}')" ${maxAddable <= 0 ? 'disabled' : ''} class="card-interactive text-left p-4 rounded-2xl border relative flex flex-col justify-between gap-2.5 ${
                         isOutOfStock
-                            ? 'bg-stone-100 border-stone-200 opacity-60 cursor-not-allowed'
+                            ? 'bg-stone-100/70 border-stone-200 opacity-55 cursor-not-allowed'
                             : qtyInCart > 0
-                                ? 'bg-maroon-50/40 border-maroon-600 shadow-xs'
-                                : 'bg-white border-stone-200 hover:border-maroon-400 hover:shadow-xs active:scale-[0.99]'
+                                ? 'bg-gradient-to-br from-maroon-50/80 to-white border-maroon-600 shadow-soft'
+                                : 'bg-white border-stone-200/90 hover:border-maroon-400 hover:shadow-soft'
                     }">
                         ${qtyInCart > 0 ? `
-                            <span class="absolute -top-2.5 -right-2.5 bg-maroon-700 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-sm border-2 border-white">
-                                ${formatNumber(qtyInCart)} di keranjang
+                            <span class="animate-pop absolute -top-2.5 -right-2 bg-maroon-700 text-white text-[11px] font-extrabold px-2.5 py-0.5 rounded-full shadow-md border-2 border-white">
+                                ${formatNumber(qtyInCart)}x
                             </span>
                         ` : ''}
 
                         <div>
-                            <div class="flex flex-wrap items-center gap-1 mb-1.5">
-                                <span class="inline-block text-[10px] font-bold px-2 py-0.5 rounded-md border ${catBadgeColor}">
-                                    ${v.categoryName}
+                            <div class="flex flex-wrap items-center gap-1.5 mb-2">
+                                <span class="inline-flex items-center gap-1 text-[10px] font-bold px-2 py-0.5 rounded-lg border ${catBadgeColor}">
+                                    ${getCategoryCustomSvg(v.categoryId)}
+                                    <span>${v.categoryName}</span>
                                 </span>
-                                ${v.subGroup ? `<span class="inline-block text-[10px] font-semibold px-1.5 py-0.5 rounded bg-stone-100 text-stone-600">${v.subGroup}</span>` : ''}
+                                ${v.subGroup ? `<span class="inline-block text-[10px] font-semibold px-2 py-0.5 rounded-lg bg-stone-100 text-stone-600">${v.subGroup}</span>` : ''}
                             </div>
-                            <div class="text-sm font-extrabold text-stone-900 leading-snug">${v.name}</div>
-                            <div class="text-[11px] text-stone-500 mt-0.5">Potong stok: <strong>${formatDeductionSummary(v.deductions)}</strong></div>
+                            <div class="text-sm font-display font-extrabold text-stone-900 leading-snug">${v.name}</div>
+                            <div class="text-[11px] text-stone-500 mt-0.5">Stok: <strong class="text-stone-700">${formatDeductionSummary(v.deductions)}</strong></div>
                         </div>
 
-                        <div class="space-y-1.5">
+                        <div class="space-y-1.5 pt-1">
                             <div class="flex flex-wrap items-baseline gap-1.5">
-                                <span class="text-sm font-extrabold text-maroon-700">${formatRupiah(v.normalPrice)}</span>
+                                <span class="text-sm font-display font-extrabold text-maroon-700">${formatRupiah(v.normalPrice)}</span>
                                 ${v.promoPrice && Number(v.promoPrice) !== Number(v.normalPrice) ? `
-                                    <span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">Promo: ${formatRupiah(v.promoPrice)}</span>
+                                    <span class="text-[10px] font-bold bg-amber-100 text-amber-900 px-1.5 py-0.5 rounded-md">Promo: ${formatRupiah(v.promoPrice)}</span>
                                 ` : ''}
                             </div>
 
-                            <div class="flex items-center justify-between pt-1 border-t border-stone-100">
-                                <span class="text-[11px] font-semibold ${maxAddable <= 0 ? 'text-red-600' : 'text-stone-500'}">
-                                    ${maxAddable <= 0 ? 'Stok Jenis tidak cukup' : `Bisa tambah: ${formatNumber(maxAddable)} porsi`}
+                            <div class="flex items-center justify-between pt-1.5 border-t border-stone-100">
+                                <span class="text-[11px] font-semibold ${maxAddable <= 0 ? 'text-red-600' : 'text-stone-400'}">
+                                    ${maxAddable <= 0 ? 'Stok habis' : `Tersedia ${formatNumber(maxAddable)} porsi`}
                                 </span>
                                 ${maxAddable > 0 ? `
-                                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-maroon-700">
-                                        <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
-                                        <span>+1</span>
+                                    <span class="inline-flex items-center gap-1 text-[11px] font-bold text-maroon-700 bg-maroon-50 px-2 py-0.5 rounded-lg">
+                                        <i data-lucide="plus" class="w-3 h-3"></i>
+                                        <span>Tambah</span>
                                     </span>
                                 ` : ''}
                             </div>
@@ -2155,7 +2397,7 @@
                 if (btnMode === mode) {
                     btn.className = 'pay-mode-btn py-2 px-2 rounded-xl text-xs font-extrabold border bg-maroon-700 text-white border-maroon-700 shadow-xs transition';
                 } else {
-                    btn.className = 'pay-mode-btn py-2 px-2 rounded-xl text-xs font-bold border bg-stone-50 text-stone-700 border-stone-300 hover:bg-stone-100 transition';
+                    btn.className = 'pay-mode-btn py-2 px-2 rounded-xl text-xs font-bold border bg-stone-50 text-stone-700 border-stone-200 hover:bg-stone-100 transition';
                 }
             });
 
@@ -2245,10 +2487,12 @@
 
             if (!activeTab || activeTab.items.length === 0) {
                 container.innerHTML = `
-                    <div class="py-10 px-4 text-center border-2 border-dashed border-stone-200 rounded-2xl bg-stone-50/50">
-                        <i data-lucide="hand-metal" class="w-8 h-8 text-stone-300 mx-auto mb-2"></i>
-                        <p class="text-xs font-bold text-stone-600">Keranjang Masih Kosong</p>
-                        <p class="text-[11px] text-stone-400 mt-1">Silakan tap 1, 2, atau lebih varian di sebelah kiri.</p>
+                    <div class="py-10 px-4 text-center border-2 border-dashed border-maroon-200/60 rounded-2xl bg-maroon-50/20">
+                        <div class="w-11 h-11 rounded-2xl bg-maroon-50 text-maroon-600 flex items-center justify-center mx-auto mb-2.5">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </div>
+                        <p class="text-xs font-display font-bold text-stone-700">Keranjang Masih Kosong</p>
+                        <p class="text-[11px] text-stone-400 mt-1">Pilih varian dimsum di samping untuk mulai mencatat pesanan.</p>
                     </div>
                 `;
                 updateCartTotalsOnly();
@@ -2266,39 +2510,39 @@
                     }).join(' | ');
 
                 return `
-                    <div class="p-3 rounded-xl border ${item.isPromo ? 'border-amber-300 bg-amber-50/40' : 'border-stone-200 bg-stone-50/60'} space-y-2.5">
+                    <div class="p-3.5 rounded-2xl border ${item.isPromo ? 'border-amber-300 bg-amber-50/40' : 'border-stone-200/90 bg-stone-50/60'} space-y-2.5 transition">
                         <div class="flex items-start justify-between gap-2">
                             <div>
                                 <span class="text-[10px] font-bold uppercase tracking-wider text-maroon-700">${item.categoryName}</span>
                                 <div class="flex items-center gap-1.5">
-                                    <span class="text-xs sm:text-sm font-extrabold text-stone-900">${item.variantName}</span>
-                                    ${item.isPromo ? `<span class="text-[10px] font-bold bg-amber-200 text-amber-900 px-1.5 py-0.2 rounded">PROMO</span>` : ''}
+                                    <span class="text-xs sm:text-sm font-display font-extrabold text-stone-900">${item.variantName}</span>
+                                    ${item.isPromo ? `<span class="text-[10px] font-bold bg-amber-200 text-amber-950 px-1.5 py-0.2 rounded-md">PROMO</span>` : ''}
                                 </div>
                                 <p class="text-[11px] text-stone-500">Potong stok: <strong>${itemDeductText}</strong></p>
                             </div>
-                            <button type="button" onclick="removeCartItem('${item.variantId}')" class="text-stone-400 hover:text-red-600 p-1 rounded-lg transition" title="Hapus item">
+                            <button type="button" onclick="removeCartItem('${item.variantId}')" class="text-stone-400 hover:text-red-600 hover:bg-red-50 p-1 rounded-lg transition" title="Hapus item">
                                 <i data-lucide="x" class="w-4 h-4"></i>
                             </button>
                         </div>
 
                         <div class="grid grid-cols-12 gap-2 items-center">
-                            <div class="col-span-6 flex items-center bg-white border border-stone-300 rounded-xl overflow-hidden">
-                                <button type="button" onclick="changeCartItemQty('${item.variantId}', -1)" class="px-2.5 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">-</button>
+                            <div class="col-span-6 flex items-center bg-white border border-stone-200 rounded-xl overflow-hidden shadow-2xs">
+                                <button type="button" onclick="changeCartItemQty('${item.variantId}', -1)" class="px-2.5 py-1.5 bg-stone-100 hover:bg-maroon-100 hover:text-maroon-800 text-stone-700 font-bold text-sm transition">-</button>
                                 <input type="number" min="1" value="${item.qty}" onchange="setCartItemQty('${item.variantId}', this.value)" class="w-full text-center text-xs sm:text-sm font-extrabold text-stone-900 outline-none py-1">
-                                <button type="button" onclick="changeCartItemQty('${item.variantId}', 1)" class="px-2.5 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm transition">+</button>
+                                <button type="button" onclick="changeCartItemQty('${item.variantId}', 1)" class="px-2.5 py-1.5 bg-stone-100 hover:bg-maroon-100 hover:text-maroon-800 text-stone-700 font-bold text-sm transition">+</button>
                             </div>
 
                             <div class="col-span-6 relative">
                                 <span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-[11px] font-bold text-stone-400">Rp</span>
-                                <input type="number" min="0" value="${item.unitPrice}" oninput="setCartItemPrice('${item.variantId}', this.value)" class="w-full pl-7 pr-2 py-1.5 rounded-xl border border-stone-300 bg-white text-right text-xs sm:text-sm font-bold text-stone-900 focus:ring-2 focus:ring-maroon-600 outline-none">
+                                <input type="number" min="0" value="${item.unitPrice}" oninput="setCartItemPrice('${item.variantId}', this.value)" class="w-full pl-7 pr-2.5 py-1.5 rounded-xl border border-stone-200 bg-white text-right text-xs sm:text-sm font-bold text-stone-900 focus:ring-2 focus:ring-maroon-600/20 focus:border-maroon-600 outline-none">
                             </div>
                         </div>
 
-                        <div class="flex items-center justify-between pt-1 border-t border-stone-200/70 text-xs">
+                        <div class="flex items-center justify-between pt-1.5 border-t border-stone-200/70 text-xs">
                             <button type="button" onclick="toggleCartItemPromo('${item.variantId}')" class="text-[11px] font-bold ${item.isPromo ? 'text-maroon-700 hover:underline' : 'text-amber-700 hover:underline'}">
                                 ${item.isPromo ? '↺ Pakai Harga Normal (' + formatRupiah(item.normalPrice) + ')' : '★ Pakai Harga Promo'}
                             </button>
-                            <span id="cart-item-sub-${item.variantId}" class="font-extrabold text-emerald-700">${formatRupiah(subtotal)}</span>
+                            <span id="cart-item-sub-${item.variantId}" class="font-display font-extrabold text-emerald-700">${formatRupiah(subtotal)}</span>
                         </div>
                     </div>
                 `;
@@ -2444,7 +2688,7 @@
                 .catch(() => {});
         }
 
-        // --- CETAK STRUK TERMAL (KASSEN BTP299 58MM ESC/POS) ---
+        // --- FORMATTER STRUK TERMAL 58MM ---
         function generateThermalReceiptHtml(tx) {
             const pay = tx.payment || { label: 'Cash', cash: tx.totalAmount, qris: 0, transfer: 0, cashReceived: tx.totalAmount, change: 0 };
             const timeStr = formatShortDateTime(tx.timestamp);
@@ -2476,8 +2720,8 @@
 
             return `
                 <div style="text-align:center; border-bottom: 1px dashed #000; padding-bottom: 6px; margin-bottom: 6px;">
-                    <div style="font-size: 14px; font-weight: 900; letter-spacing: 0.5px;">DIMSUM NARAWI</div>
-                    <div style="font-size: 10px;">Jajanan Dimsum Lezat & Halal</div>
+                    <div style="font-size: 14px; font-weight: 900; letter-spacing: 0.5px;">NARAWI REMBANG</div>
+                    <div style="font-size: 10px;">Dimsung Narawi Rembang &amp; Lasem</div>
                     <div style="font-size: 10px; margin-top: 3px;">${timeStr}</div>
                     <div style="font-size: 9px;">No: ${tx.id}</div>
                 </div>
@@ -2494,7 +2738,7 @@
                 ${tx.note ? `<div style="font-size:10px; margin-bottom:6px;">Cat: ${tx.note}</div>` : ''}
                 <div style="text-align:center; font-size: 10px; padding-top: 2px;">
                     <div>Terima kasih atas kunjungan Anda!</div>
-                    <div>Selamat menikmati DIMSUM NARAWI</div>
+                    <div>Selamat menikmati NARAWI REMBANG</div>
                 </div>
             `;
         }
@@ -2540,8 +2784,8 @@
             const line = '--------------------------------';
             const lines = [];
 
-            lines.push('         DIMSUM NARAWI          ');
-            lines.push('   Jajanan Dimsum Lezat & Halal ');
+            lines.push('         NARAWI REMBANG         ');
+            lines.push(' Dimsung Narawi Rembang & Lasem ');
             lines.push(line);
             lines.push(`Waktu: ${formatShortDateTime(tx.timestamp)}`);
             lines.push(`No   : ${tx.id}`);
@@ -2586,26 +2830,19 @@
             return lines.join('\n');
         }
 
-        function printViaRawBT() {
-            if (!currentReceiptTx) return;
-            const text = buildPlainReceipt58mm(currentReceiptTx);
-            const base64 = btoa(unescape(encodeURIComponent(text)));
-            const rawbtUrl = 'rawbt:base64,' + base64;
-
-            const link = document.createElement('a');
-            link.href = rawbtUrl;
-            link.target = '_top';
-            link.rel = 'noopener noreferrer';
-            document.body.appendChild(link);
-            link.click();
-            document.body.removeChild(link);
-
-            showToast('Mengirim struk ke aplikasi RawBT...', 'info');
-        }
-
         function copyEscPosTextForApp() {
             if (!currentReceiptTx) return;
             const text = buildPlainReceipt58mm(currentReceiptTx);
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(text)
+                    .then(() => showToast('Teks struk 58mm disalin! Tempel di aplikasi Bluetooth Print / RawBT.', 'success'))
+                    .catch(() => fallbackCopyText(text));
+            } else {
+                fallbackCopyText(text);
+            }
+        }
+
+        function fallbackCopyText(text) {
             const tempArea = document.createElement('textarea');
             tempArea.value = text;
             document.body.appendChild(tempArea);
@@ -2613,48 +2850,11 @@
             tempArea.setSelectionRange(0, 99999);
             try {
                 document.execCommand('copy');
-                showToast('Teks struk 58mm disalin! Tempel (Paste) di aplikasi Bluetooth Print / RawBT / Thermer.', 'success');
+                showToast('Teks struk 58mm disalin!', 'success');
             } catch (e) {
                 showToast('Gagal menyalin teks struk.', 'error');
             }
             document.body.removeChild(tempArea);
-        }
-
-        function triggerThermalPrint() {
-            if (!currentReceiptTx) return;
-            const receiptHtml = generateThermalReceiptHtml(currentReceiptTx);
-            const printWin = window.open('', '_blank', 'width=320,height=600');
-            if (printWin) {
-                printWin.document.open();
-                printWin.document.write(`
-                    <!DOCTYPE html>
-                    <html>
-                    <head>
-                        <title>Struk DIMSUM NARAWI</title>
-                        <style>
-                            @page { size: 58mm auto; margin: 0; }
-                            body {
-                                width: 58mm;
-                                margin: 0;
-                                padding: 3mm 2.5mm;
-                                font-family: 'Courier New', Courier, monospace;
-                                font-size: 11px;
-                                line-height: 1.35;
-                                color: #000;
-                                background: #fff;
-                            }
-                        </style>
-                    </head>
-                    <body onload="window.print(); setTimeout(function(){ window.close(); }, 500);">
-                        ${receiptHtml}
-                    </body>
-                    </html>
-                `);
-                printWin.document.close();
-            } else {
-                document.getElementById('thermal-print-area').innerHTML = receiptHtml;
-                window.print();
-            }
         }
 
         function renderTodaySalesList() {
@@ -2674,38 +2874,38 @@
             listEl.innerHTML = todaySales.map(tx => {
                 const pay = tx.payment || { label: 'Cash' };
                 return `
-                    <div class="p-3.5 rounded-xl border border-stone-200 bg-stone-50/60 hover:bg-white transition">
-                        <div class="flex items-start justify-between gap-2 pb-2 border-b border-stone-200/70">
+                    <div class="p-4 rounded-2xl border border-stone-200/80 bg-stone-50/50 hover:bg-white hover:shadow-soft transition">
+                        <div class="flex items-start justify-between gap-2 pb-2.5 border-b border-stone-200/70">
                             <div class="flex flex-wrap items-center gap-1.5">
                                 <span class="text-xs font-bold text-stone-500 flex items-center gap-1">
-                                    <i data-lucide="clock" class="w-3.5 h-3.5 text-stone-400"></i>
+                                    <i data-lucide="clock" class="w-3.5 h-3.5 text-maroon-600"></i>
                                     ${formatTime(tx.timestamp)}
                                 </span>
-                                <span class="bg-maroon-100 text-maroon-800 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
+                                <span class="bg-maroon-50 text-maroon-800 border border-maroon-200 text-[10px] font-extrabold px-2 py-0.5 rounded-full">
                                     ${(tx.items || []).length} Varian • ${formatNumber(tx.totalQty)} porsi
                                 </span>
-                                <span class="bg-blue-50 text-blue-800 border border-blue-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
+                                <span class="bg-stone-100 text-stone-700 border border-stone-200 text-[10px] font-bold px-2 py-0.5 rounded-full">
                                     ${pay.label}
                                 </span>
                                 ${tx.note ? `<span class="text-xs text-stone-500 italic">"${tx.note}"</span>` : ''}
                             </div>
                             <div class="flex items-center gap-2 shrink-0">
-                                <span class="text-sm font-extrabold text-emerald-700">${formatRupiah(tx.totalAmount)}</span>
-                                <button type="button" onclick="openReceiptById('${tx.id}')" title="Cetak Struk Termal" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-stone-700 bg-stone-200/70 hover:bg-stone-300 rounded-lg transition">
-                                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                                <span class="text-sm font-display font-extrabold text-emerald-700">${formatRupiah(tx.totalAmount)}</span>
+                                <button type="button" onclick="openReceiptById('${tx.id}')" title="Cetak Struk Termal" class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-bold text-maroon-900 bg-maroon-50 hover:bg-maroon-100 border border-maroon-200 rounded-xl transition">
+                                    <i data-lucide="printer" class="w-3.5 h-3.5 text-maroon-700"></i>
                                     <span>Struk</span>
                                 </button>
                             </div>
                         </div>
 
-                        <div class="mt-2 space-y-1">
+                        <div class="mt-2.5 space-y-1">
                             ${(tx.items || []).map(item => `
                                 <div class="flex items-center justify-between text-xs">
                                     <div class="flex flex-wrap items-center gap-1.5 text-stone-700">
-                                        <span class="text-[10px] font-bold bg-stone-200/70 text-stone-700 px-1.5 py-0.2 rounded">${item.categoryName || 'Dimsum'}</span>
+                                        <span class="text-[10px] font-bold bg-stone-200/70 text-stone-700 px-1.5 py-0.2 rounded-md">${item.categoryName || 'Dimsum'}</span>
                                         <span class="font-bold text-stone-900">${item.variantName}</span>
                                         <span class="text-stone-500">(${formatNumber(item.qty)} × ${formatRupiah(item.unitPrice)})</span>
-                                        ${item.isPromo ? `<span class="bg-amber-100 text-amber-800 text-[9px] font-bold px-1.5 py-0.2 rounded">PROMO</span>` : ''}
+                                        ${item.isPromo ? `<span class="bg-amber-100 text-amber-800 text-[9px] font-bold px-1.5 py-0.2 rounded-md">PROMO</span>` : ''}
                                     </div>
                                     <span class="font-semibold text-stone-800">${formatRupiah(item.subtotal)}</span>
                                 </div>
@@ -2770,7 +2970,7 @@
                     <td class="py-3 px-3 text-right font-extrabold text-emerald-700 whitespace-nowrap">+${formatNumber(r.qty)} pcs</td>
                     <td class="py-3 px-3 text-xs text-stone-600">${r.note || '-'}</td>
                     <td class="py-3 px-3 text-center">
-                        <button onclick="deleteRestockRecord('${r.id}')" title="Batalkan Kulakan" class="p-1.5 text-stone-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition">
+                        <button onclick="deleteRestockRecord('${r.id}')" title="Batalkan Kulakan" class="p-1.5 text-stone-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                     </td>
@@ -2936,25 +3136,25 @@
 
             catTbody.innerHTML = data.categoryRows.map(r => `
                 <tr class="hover:bg-stone-50 transition">
-                    <td class="py-3 px-4 font-extrabold text-stone-900">${r.name}</td>
-                    <td class="py-3 px-4 text-right font-semibold text-blue-700 whitespace-nowrap">+${formatNumber(r.totalIn)} pcs</td>
-                    <td class="py-3 px-4 text-right font-bold text-maroon-700 whitespace-nowrap">${formatNumber(r.totalSold)} pcs</td>
-                    <td class="py-3 px-4 text-right whitespace-nowrap">
-                        <span class="font-extrabold px-2.5 py-1 rounded-lg ${r.currentStock < 50 ? 'bg-red-100 text-red-700' : 'bg-emerald-50 text-emerald-800'}">
+                    <td class="py-3.5 px-4 font-extrabold text-stone-900">${r.name}</td>
+                    <td class="py-3.5 px-4 text-right font-semibold text-blue-700 whitespace-nowrap">+${formatNumber(r.totalIn)} pcs</td>
+                    <td class="py-3.5 px-4 text-right font-bold text-maroon-700 whitespace-nowrap">${formatNumber(r.totalSold)} pcs</td>
+                    <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                        <span class="font-extrabold px-2.5 py-1 rounded-xl ${r.currentStock < 50 ? 'bg-red-100 text-red-700' : 'bg-emerald-50 text-emerald-800'}">
                             ${formatNumber(r.currentStock)} pcs
                         </span>
                     </td>
-                    <td class="py-3 px-4 text-right font-extrabold text-emerald-700 whitespace-nowrap">${formatRupiah(r.totalRevenue)}</td>
+                    <td class="py-3.5 px-4 text-right font-extrabold text-emerald-700 whitespace-nowrap">${formatRupiah(r.totalRevenue)}</td>
                 </tr>
             `).join('');
 
             catTfoot.innerHTML = `
                 <tr>
-                    <td class="py-3 px-4 uppercase tracking-wider text-xs font-extrabold text-maroon-900">Total Stok Global DIMSUM</td>
-                    <td class="py-3 px-4 text-right text-blue-800 whitespace-nowrap">+${formatNumber(data.grandTotalIn)} pcs</td>
-                    <td class="py-3 px-4 text-right text-maroon-800 whitespace-nowrap">${formatNumber(data.grandTotalSoldPcs)} pcs</td>
-                    <td class="py-3 px-4 text-right text-stone-900 whitespace-nowrap">${formatNumber(data.grandGlobalStock)} pcs</td>
-                    <td class="py-3 px-4 text-right text-emerald-800 text-base whitespace-nowrap">${formatRupiah(data.grandTotalRevenue)}</td>
+                    <td class="py-3.5 px-4 uppercase tracking-wider text-xs font-extrabold text-maroon-900">Total Stok Global DIMSUM</td>
+                    <td class="py-3.5 px-4 text-right text-blue-800 whitespace-nowrap">+${formatNumber(data.grandTotalIn)} pcs</td>
+                    <td class="py-3.5 px-4 text-right text-maroon-800 whitespace-nowrap">${formatNumber(data.grandTotalSoldPcs)} pcs</td>
+                    <td class="py-3.5 px-4 text-right text-stone-900 whitespace-nowrap">${formatNumber(data.grandGlobalStock)} pcs</td>
+                    <td class="py-3.5 px-4 text-right text-emerald-800 text-base whitespace-nowrap">${formatRupiah(data.grandTotalRevenue)}</td>
                 </tr>
             `;
 
@@ -2963,26 +3163,27 @@
 
             varTbody.innerHTML = data.variantRows.map(r => `
                 <tr class="hover:bg-stone-50 transition">
-                    <td class="py-2.5 px-4 text-xs font-bold text-stone-500 whitespace-nowrap">${r.categoryName}</td>
-                    <td class="py-2.5 px-4 font-bold text-stone-900">
+                    <td class="py-3 px-4 text-xs font-bold text-stone-500 whitespace-nowrap">${r.categoryName}</td>
+                    <td class="py-3 px-4 font-bold text-stone-900">
                         ${r.name}
                         ${r.promoCount > 0 ? `<span class="ml-1.5 text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">${formatNumber(r.promoCount)} porsi promo</span>` : ''}
                     </td>
-                    <td class="py-2.5 px-4 text-right text-stone-600 whitespace-nowrap">${formatRupiah(r.normalPrice)}</td>
-                    <td class="py-2.5 px-4 text-right font-bold text-maroon-700 whitespace-nowrap">${formatNumber(r.totalSold)} porsi</td>
-                    <td class="py-2.5 px-4 text-right font-extrabold text-emerald-700 whitespace-nowrap">${formatRupiah(r.totalRevenue)}</td>
+                    <td class="py-3 px-4 text-right text-stone-600 whitespace-nowrap">${formatRupiah(r.normalPrice)}</td>
+                    <td class="py-3 px-4 text-right font-bold text-maroon-700 whitespace-nowrap">${formatNumber(r.totalSold)} porsi</td>
+                    <td class="py-3 px-4 text-right font-extrabold text-emerald-700 whitespace-nowrap">${formatRupiah(r.totalRevenue)}</td>
                 </tr>
             `).join('');
 
             varTfoot.innerHTML = `
                 <tr>
-                    <td class="py-3 px-4 uppercase tracking-wider text-xs font-extrabold text-stone-800" colspan="3">Total Penjualan Seluruh Varian</td>
-                    <td class="py-3 px-4 text-right text-maroon-800 whitespace-nowrap">${formatNumber(data.grandTotalPacks)} porsi</td>
-                    <td class="py-3 px-4 text-right text-emerald-800 text-base whitespace-nowrap">${formatRupiah(data.grandTotalRevenue)}</td>
+                    <td class="py-3.5 px-4 uppercase tracking-wider text-xs font-extrabold text-stone-800" colspan="3">Total Penjualan Seluruh Varian</td>
+                    <td class="py-3.5 px-4 text-right text-maroon-800 whitespace-nowrap">${formatNumber(data.grandTotalPacks)} porsi</td>
+                    <td class="py-3.5 px-4 text-right text-emerald-800 text-base whitespace-nowrap">${formatRupiah(data.grandTotalRevenue)}</td>
                 </tr>
             `;
 
-            let waText = `*LAPORAN STOK & PENJUALAN DIMSUM NARAWI*\n`;
+            let waText = `*LAPORAN STOK & PENJUALAN NARAWI REMBANG*\n`;
+            waText += `Dimsung Narawi Rembang & Lasem\n`;
             waText += `Periode: ${data.periodLabel}\n`;
             waText += `====================================\n`;
             waText += `*STOK PRODUK GLOBAL:* ${formatNumber(data.grandGlobalStock)} pcs\n`;
@@ -3014,19 +3215,18 @@
             const textarea = document.getElementById('wa-preview-box');
             if (!textarea.value) return;
 
-            textarea.select();
-            textarea.setSelectionRange(0, 99999);
-            try {
-                document.execCommand('copy');
-                showToast('Laporan berhasil disalin! Siap ditempel (paste) ke WhatsApp.', 'success');
-            } catch (err) {
-                showToast('Gagal menyalin teks otomatis.', 'error');
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(textarea.value)
+                    .then(() => showToast('Laporan berhasil disalin! Siap ditempel ke WhatsApp.', 'success'))
+                    .catch(() => fallbackCopyText(textarea.value));
+            } else {
+                fallbackCopyText(textarea.value);
             }
         }
 
         function downloadReportCSV() {
             const data = getReportData();
-            let csv = 'REKAP PER JENIS PRODUK\n';
+            let csv = 'REKAP PER JENIS PRODUK - NARAWI REMBANG\n';
             csv += 'Jenis Produk,Kulakan Masuk,Terjual,Sisa Stok Saat Ini,Total Pendapatan (Rp)\n';
             data.categoryRows.forEach(r => {
                 csv += `"${r.name}",${r.totalIn},${r.totalSold},${r.currentStock},${r.totalRevenue}\n`;
@@ -3043,7 +3243,7 @@
             const url = URL.createObjectURL(blob);
             const link = document.createElement('a');
             link.href = url;
-            link.setAttribute('download', `Laporan_DIMSUM_NARAWI_${getTodayDateString()}.csv`);
+            link.setAttribute('download', `Laporan_NARAWI_REMBANG_${getTodayDateString()}.csv`);
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
@@ -3060,7 +3260,7 @@
                 return `
                     <div>
                         <label class="block text-[10px] font-bold text-stone-600 truncate mb-0.5">${c.name}</label>
-                        <input type="number" min="0" data-cat-id="${c.id}" value="${val}" class="w-full px-2 py-1.5 rounded-lg border border-stone-300 bg-white text-center text-xs font-extrabold text-stone-900">
+                        <input type="number" min="0" data-cat-id="${c.id}" value="${val}" class="w-full px-2 py-1.5 rounded-xl border border-stone-300 bg-white text-center text-xs font-extrabold text-stone-900">
                     </div>
                 `;
             }).join('');
@@ -3093,21 +3293,21 @@
             catGrid.innerHTML = appState.categories.map(c => {
                 const variantCount = appState.variants.filter(v => v.categoryId === c.id).length;
                 return `
-                    <div class="p-4 rounded-2xl border border-stone-200 bg-stone-50/70 flex flex-col justify-between gap-3">
+                    <div class="p-4 rounded-2xl border border-stone-200/90 bg-gradient-to-br from-stone-50 to-white flex flex-col justify-between gap-3 shadow-2xs">
                         <div class="flex items-start justify-between gap-2">
                             <div>
-                                <span class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Jenis Produk</span>
-                                <h3 class="text-base font-extrabold text-stone-900">${c.name}</h3>
+                                <span class="text-[10px] font-bold uppercase tracking-wider text-maroon-700">Jenis Produk</span>
+                                <h3 class="text-base font-display font-extrabold text-stone-900">${c.name}</h3>
                                 <p class="text-xs text-stone-500">${variantCount} varian terdaftar</p>
                             </div>
-                            <button type="button" onclick="openEditCategoryModal('${c.id}')" class="px-2.5 py-1.5 bg-white hover:bg-stone-100 border border-stone-300 text-stone-700 rounded-xl text-xs font-bold inline-flex items-center gap-1 transition">
+                            <button type="button" onclick="openEditCategoryModal('${c.id}')" class="px-2.5 py-1.5 bg-white hover:bg-maroon-50 border border-stone-200 hover:border-maroon-300 text-stone-700 hover:text-maroon-800 rounded-xl text-xs font-bold inline-flex items-center gap-1 transition">
                                 <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
-                                <span>Koreksi Stok</span>
+                                <span>Koreksi</span>
                             </button>
                         </div>
                         <div class="pt-2.5 border-t border-stone-200/80 flex items-center justify-between">
                             <span class="text-xs font-semibold text-stone-500">Sisa Stok Jenis:</span>
-                            <span class="text-lg font-extrabold ${Number(c.stock) < 50 ? 'text-red-700' : 'text-emerald-700'}">${formatNumber(c.stock)} pcs</span>
+                            <span class="text-lg font-display font-extrabold ${Number(c.stock) < 50 ? 'text-red-700' : 'text-emerald-700'}">${formatNumber(c.stock)} pcs</span>
                         </div>
                     </div>
                 `;
@@ -3132,8 +3332,8 @@
             tbody.innerHTML = appState.variants.map(v => `
                 <tr class="hover:bg-stone-50/80 transition">
                     <td class="py-3.5 px-3 whitespace-nowrap">
-                        <span class="text-xs font-bold ${v.categoryId === 'ALL_JENIS' ? 'bg-purple-100 text-purple-900 border-purple-200' : 'bg-maroon-50 text-maroon-800 border-maroon-200'} border px-2 py-0.5 rounded-md">${v.categoryName}</span>
-                        ${v.subGroup ? `<div class="text-[11px] text-stone-500 mt-0.5">${v.subGroup}</div>` : ''}
+                        <span class="text-xs font-bold ${v.categoryId === 'ALL_JENIS' ? 'bg-purple-50 text-purple-900 border-purple-200' : 'bg-maroon-50 text-maroon-800 border-maroon-200'} border px-2.5 py-0.5 rounded-lg">${v.categoryName}</span>
+                        ${v.subGroup ? `<div class="text-[11px] text-stone-500 mt-1">${v.subGroup}</div>` : ''}
                     </td>
                     <td class="py-3.5 px-3 font-bold text-stone-900">${v.name}</td>
                     <td class="py-3.5 px-3 text-xs font-semibold text-stone-600">${formatDeductionSummary(v.deductions)}</td>
@@ -3141,11 +3341,11 @@
                     <td class="py-3.5 px-3 text-right font-semibold text-amber-700 whitespace-nowrap">${v.promoPrice ? formatRupiah(v.promoPrice) : '-'}</td>
                     <td class="py-3.5 px-3 text-center whitespace-nowrap">
                         <div class="inline-flex items-center gap-1.5">
-                            <button onclick="openEditModal('${v.id}')" class="px-2.5 py-1.5 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-lg text-xs font-semibold inline-flex items-center gap-1 transition">
+                            <button onclick="openEditModal('${v.id}')" class="px-2.5 py-1.5 bg-stone-100 hover:bg-maroon-50 text-stone-700 hover:text-maroon-800 rounded-xl text-xs font-semibold inline-flex items-center gap-1 transition">
                                 <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
                                 <span>Edit</span>
                             </button>
-                            <button onclick="deleteVariant('${v.id}')" class="p-1.5 text-stone-400 hover:text-red-600 hover:bg-red-50 rounded-lg transition" title="Hapus Varian">
+                            <button onclick="deleteVariant('${v.id}')" class="p-1.5 text-stone-400 hover:text-red-600 hover:bg-red-50 rounded-xl transition" title="Hapus Varian">
                                 <i data-lucide="trash-2" class="w-4 h-4"></i>
                             </button>
                         </div>
@@ -3216,7 +3416,7 @@
         function confirmResetDatabase(mode) {
             const title = mode === 'zero_stock'
                 ? 'Nol-kan Stok & Hapus Riwayat?'
-                : 'Muat Struktur Lengkap DIMSUM NARAWI?';
+                : 'Muat Struktur Lengkap NARAWI REMBANG?';
             const msg = mode === 'zero_stock'
                 ? 'Seluruh riwayat penjualan dan kulakan akan dihapus, dan stok ke-3 Jenis akan diatur menjadi 0.'
                 : 'Sheet Google Sheets akan diatur ulang berisi 3 Jenis (Dimsum: 500, Dimsum Goreng: 300, Dimsum Pangsit: 200 — Total Global 1.000) beserta 26 varian & Mix Platter.';
